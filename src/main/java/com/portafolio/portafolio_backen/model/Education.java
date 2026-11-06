@@ -11,7 +11,7 @@ import java.time.LocalDate;
 @NoArgsConstructor
 
 public class Education {
-    private long id; //Clave Primaria
+    private Long id; //Clave Primaria
     private String degree;
     private String institution;
     private LocalDate startDate;

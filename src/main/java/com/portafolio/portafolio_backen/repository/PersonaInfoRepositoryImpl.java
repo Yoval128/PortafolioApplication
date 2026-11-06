@@ -23,10 +23,10 @@ public class PersonaInfoRepositoryImpl implements IPersonaInfoRepository {
     private final RowMapper<PersonalInfo> personalInfoRowMapper = (rs, numRow) -> {
         PersonalInfo info = new PersonalInfo();
         info.setId(rs.getLong("id"));
-        info.setFirstName(rs.getString("first"));
-        info.setLastName(rs.getString("last-name"));
+        info.setFirstName(rs.getString("first_name"));
+        info.setLastName(rs.getString("last_name"));
         info.setTitle(rs.getString("title"));
-        info.setProfileDescription(rs.getString("profile-description"));
+        info.setProfileDescription(rs.getString("profile_description"));
         info.setProfileImageUrl(rs.getString("profile_image_url"));
         info.setYearsOfExperience(rs.getObject("years_of_experience", Integer.class)); //Datos Nulos
         info.setEmail(rs.getString("email"));
@@ -41,18 +41,10 @@ public class PersonaInfoRepositoryImpl implements IPersonaInfoRepository {
     public PersonalInfo save(PersonalInfo personalInfo) {
         if (personalInfo.getId() == null) {
 
-            String sql = "INSERT INTO personal_info (" +
-                    "firstname, " +
-                    "lastname, " +
-                    "title, " +
-                    "profile_description, " +
-                    "profile_image_url, " +
-                    "year_of_experience, " +
-                    "email, " +
-                    "phone" +
-                    "linkedin_url, " +
-                    "github_url) " +
-                    "VALUES (?,?,?,?,?,?,?,?,?,?)";
+            String sql = "INSERT INTO personal_info (first_name, last_name, title, profile_description, " +
+                    "profile_image_url, years_of_experience, email, phone, linkedin_url, github_url) " +
+                    "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+
             KeyHolder keyHolder = new GeneratedKeyHolder();
 
             jdbcTemplate.update(connection -> {
@@ -77,16 +69,9 @@ public class PersonaInfoRepositoryImpl implements IPersonaInfoRepository {
             }, keyHolder);
             personalInfo.setId(Objects.requireNonNull(keyHolder.getKey()).longValue());
         } else {
-            String sql = "UPDATE personal_info SET " +
-                    "firstname= ?," +
-                    "lastname= ?, " +
-                    "title= ?, " +
-                    "profile_description= ?, " +
-                    "profile_image_url= ?, " +
-                    "year_of_experience= ?, " +
-                    "email= ?, " +
-                    "linkedin_url= ?, " +
-                    "github_url= ? ";
+            String sql = "UPDATE personal_info SET first_name=?, last_name=?, title=?, profile_description=?, " +
+                    "profile_image_url=?, years_of_experience=?, email=?, phone=?, linkedin_url=?, github_url=? " +
+                    "WHERE id=?";
 
             jdbcTemplate.update(sql,
                     personalInfo.getId(),
@@ -127,7 +112,6 @@ public class PersonaInfoRepositoryImpl implements IPersonaInfoRepository {
     @Override
     public List<PersonalInfo> findAll() {
         String sql = "SELECT * FROM personal_info";
-
         return jdbcTemplate.query(sql, personalInfoRowMapper);
     }
 

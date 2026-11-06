@@ -12,8 +12,8 @@ public class Skill {
 
     private Long id; //Clave Primaria
     private String name;
-    private String levelPercentage;
+    private Integer levelPercentage;
     private String iconClass;
-    private String personalInfoId;
+    private Long personalInfoId;
 
 }
