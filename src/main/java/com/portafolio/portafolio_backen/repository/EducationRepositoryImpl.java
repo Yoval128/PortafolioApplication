@@ -45,8 +45,7 @@ public class EducationRepositoryImpl implements IEducationRepository {
     public Education save(Education education) {
         if (education.getId() == null) {
             String sql = """
-                    INSERT INTO education (
-                        id,
+                    INSERT INTO educations (
                         degree,
                         institution,
                         start_date,
@@ -54,7 +53,7 @@ public class EducationRepositoryImpl implements IEducationRepository {
                         description,
                         personal_info_id
                     )
-                    VALUES (?, ?, ?, ?, ?, ?, ?)
+                    VALUES (?, ?, ?, ?, ?, ?)
                     """;
             KeyHolder keyHolder = new GeneratedKeyHolder();
 
@@ -65,7 +64,7 @@ public class EducationRepositoryImpl implements IEducationRepository {
                 ps.setString(2, education.getInstitution());
                 ps.setObject(3, education.getStartDate()); // Usar setObject para LocalDate
                 ps.setObject(4, education.getEndDate());    // Usar setObject para LocalDate (admite null)
-                ps.setString(4, String.valueOf(education.getEndDate()));
+//                ps.setString(4, String.valueOf(education.getEndDate()));
                 ps.setString(5, education.getDescription());
                 ps.setLong(6, education.getPersonalInfoId());
                 return ps;
@@ -74,32 +73,32 @@ public class EducationRepositoryImpl implements IEducationRepository {
             education.setId(Objects.requireNonNull(keyHolder.getKey()).longValue());
         } else {
             String sql = """
-                    UPDATE educations 
-                    SET 
-                        id =?,
-                        degree=?,
-                        institution=?,
-                        start_date=?,
-                        end_date=?,
-                        description=?,
-                        personal_info_id=?
+                    UPDATE educations
+                    SET
+                        degree = ?,
+                        institution = ?,
+                        start_date = ?,
+                        end_date = ?,
+                        description = ?,
+                        personal_info_id = ?
                     WHERE id = ?
                     """;
             jdbcTemplate.update(sql,
-                    education.getId(),
+
                     education.getDegree(),
                     education.getInstitution(),
                     education.getStartDate(),
                     education.getEndDate(),
                     education.getDescription(),
-                    education.getPersonalInfoId());
+                    education.getPersonalInfoId(),
+                    education.getId());
         }
         return education;
     }
 
     @Override
     public Optional<Education> findById(Long id) {
-        String sql = "SELECT * FROM education WHERE id = ?";
+        String sql = "SELECT * FROM educations WHERE id = ?";
         try {
             return Optional.ofNullable(jdbcTemplate.queryForObject(sql, educationRowMapper, id));
         } catch (EmptyResultDataAccessException e) {

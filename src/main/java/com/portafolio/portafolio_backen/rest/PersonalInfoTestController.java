@@ -15,7 +15,7 @@ import java.util.Optional;
 public class PersonalInfoTestController {
 
     private final IPersonalInfoService personalInfoService;
-    private ResponseEntity<PersonalInfo> personalInfoResponseEntity;
+//    private ResponseEntity<PersonalInfo> personalInfoResponseEntity;
 
     public PersonalInfoTestController(IPersonalInfoService personalInfoService) {
         this.personalInfoService = personalInfoService;
@@ -42,4 +42,14 @@ public class PersonalInfoTestController {
         return new ResponseEntity<>(newpersonalInfo, HttpStatus.CREATED);
     }
 
+    @PutMapping("/{id}")
+    public PersonalInfo update(@PathVariable Long id,@RequestBody PersonalInfo personalInfo){
+        personalInfo.setId(id);
+        return personalInfoService.save(personalInfo);
+    }
+
+    @DeleteMapping("/{id}")
+    public void  deleteBy(@PathVariable Long id){
+        personalInfoService.deleteById(id);
+    }
 }

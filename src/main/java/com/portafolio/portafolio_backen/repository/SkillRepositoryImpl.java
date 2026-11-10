@@ -25,8 +25,8 @@ public class SkillRepositoryImpl implements ISkillRepository {
         skill.setId(rs.getLong("id"));
         skill.setName(rs.getString("name"));
         skill.setLevelPercentage(rs.getInt("level_percentage"));
-        skill.setIconClass(rs.getString("iconClass"));
-        skill.setPersonalInfoId(rs.getLong("personalInfo"));
+        skill.setIconClass(rs.getString("icon_class"));
+        skill.setPersonalInfoId(rs.getLong("personal_info_id"));
         return skill;
     };
 
@@ -34,12 +34,16 @@ public class SkillRepositoryImpl implements ISkillRepository {
     public Skill save(Skill skill) {
         //Metodo Save
         if (skill.getId() == null) {
-            String sql = "INSERT INTO skills " +
-                    "(name, " +
-                    "level_percentage, " +
-                    "iconClass, " +
-                    "personalInfo) " +
-                    "VALUES (?,?,?,?)";
+            String sql = """
+                    INSERT INTO
+                    skills (
+                        name,
+                        level_percentage,
+                        icon_class,
+                        personal_info_id
+                    )
+                    VALUES (?,?,?,?)
+                    """;
 
             KeyHolder keyHolder = new GeneratedKeyHolder();
 
@@ -52,14 +56,14 @@ public class SkillRepositoryImpl implements ISkillRepository {
                 return ps;
             }, keyHolder);
 
-            skill.setId(Objects.requireNonNull(keyHolder.getKey().longValue()));
+            skill.setId(Objects.requireNonNull(keyHolder.getKey()).longValue());
         } else {
             //Metodo update
             String sql = "UPDATE skills SET " +
-                    "name= ?, " +
-                    "level_percentage= ?," +
-                    " iconClass=?. " +
-                    "personalIndo=? " +
+                    "name=  ?, " +
+                    "level_percentage= ? ," +
+                    " icon_class = ?. " +
+                    "personal_info_id = ? " +
                     "WHERE id = ?;";
 
             jdbcTemplate.update(sql,

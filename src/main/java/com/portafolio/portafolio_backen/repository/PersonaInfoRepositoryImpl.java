@@ -69,12 +69,23 @@ public class PersonaInfoRepositoryImpl implements IPersonaInfoRepository {
             }, keyHolder);
             personalInfo.setId(Objects.requireNonNull(keyHolder.getKey()).longValue());
         } else {
-            String sql = "UPDATE personal_info SET first_name=?, last_name=?, title=?, profile_description=?, " +
-                    "profile_image_url=?, years_of_experience=?, email=?, phone=?, linkedin_url=?, github_url=? " +
-                    "WHERE id=?";
+            String sql = """ 
+                    UPDATE personal_info
+                    SET
+                    first_name =? ,
+                    last_name = ?,
+                    title = ?,
+                    profile_description = ?,
+                    profile_image_url = ?,
+                    years_of_experience = ?,
+                    email = ?,
+                    phone = ?,
+                    linkedin_url = ?,
+                    github_url = ?
+                    WHERE id = ?
+                    """;
 
             jdbcTemplate.update(sql,
-                    personalInfo.getId(),
                     personalInfo.getFirstName(),
                     personalInfo.getLastName(),
                     personalInfo.getTitle(),
@@ -84,8 +95,9 @@ public class PersonaInfoRepositoryImpl implements IPersonaInfoRepository {
                     personalInfo.getEmail(),
                     personalInfo.getPhone(),
                     personalInfo.getLinkedinUrl(),
-                    personalInfo.getGithubUrl()
-            );
+                    personalInfo.getGithubUrl(),
+                    personalInfo.getId()
+                    );
         }
         return personalInfo;
     }

@@ -27,12 +27,12 @@ public class ExperienceRepositoryImpl implements IExperienceRepository {
         Experience experience = new Experience();
 
         experience.setId(rs.getLong("id"));
-        experience.setJobTitle(rs.getString("jobTitle"));
-        experience.setCompanyName(rs.getString("companyName"));
-        experience.setStartDate(rs.getObject("startDate", LocalDate.class));
-        experience.setEndDate(rs.getObject("endDate", LocalDate.class));
+        experience.setJobTitle(rs.getString("job_title"));
+        experience.setCompanyName(rs.getString("company_name"));
+        experience.setStartDate(rs.getObject("start_date", LocalDate.class));
+        experience.setEndDate(rs.getObject("end_date", LocalDate.class));
         experience.setDescription(rs.getString("description"));
-        experience.setId(rs.getLong("personalInfoId"));
+        experience.setId(rs.getLong("personal_info_id"));
 
         return experience;
     };
@@ -43,14 +43,14 @@ public class ExperienceRepositoryImpl implements IExperienceRepository {
         if (experience.getId() == null) {
             String sql = """
                     INSERT INTO experiences (
-                        job_title
-                        company_name
-                        start_date
-                        end_date
-                        description
+                        job_title,
+                        company_name,
+                        start_date,
+                        end_date,
+                        description,
                         personal_info_id
                         )
-                    VALUES (?,?,?,?,?,?);
+                    VALUES (?, ?, ?, ?, ?, ?);
                     """;
             KeyHolder keyHolder = new GeneratedKeyHolder();
 
@@ -66,9 +66,7 @@ public class ExperienceRepositoryImpl implements IExperienceRepository {
                 return ps;
             }, keyHolder);
             // Recuperar el ID generado.
-            experience.setId(
-                    Objects.requireNonNull(keyHolder.getKey()).longValue()
-            );
+            experience.setId(Objects.requireNonNull(keyHolder.getKey()).longValue());
 
             // UPDATE: modificar un registro existente.
         } else {
@@ -93,7 +91,6 @@ public class ExperienceRepositoryImpl implements IExperienceRepository {
                     experience.getId()
             );
         }
-
         return experience;
     }
 
@@ -109,7 +106,7 @@ public class ExperienceRepositoryImpl implements IExperienceRepository {
 
     @Override
     public List<Experience> findAll() {
-        String sql = "SELECT* FROM experiences";
+        String sql = "SELECT * FROM experiences";
         return jdbcTemplate.query(sql, experienceRowMapper);
     }
 
