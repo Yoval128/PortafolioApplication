@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Formulario</title>
+</head>
+<body>
+<h1>Formulario de informacion personal</h1>
+<form action="" th:action="@{personal-info-save}" th:object="${personalInfo}" method="post">
+    <div>
+        <label for="firstName">Name</label>
+        <input type="text" name="firstName" id="firstName" th:field="*{firstName}">
+    </div>
+    <div>
+        <label for="Email">Email</label>
+        <input type="text" name="email" id="email" th:field="*{email}" >
+    </div>
+    <div>
+        <button type="submit">Guardar</button>
+    </div>
+</form>
+</body>
+</html>

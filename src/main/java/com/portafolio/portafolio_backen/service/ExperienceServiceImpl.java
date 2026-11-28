@@ -1,9 +1,14 @@
 package com.portafolio.portafolio_backen.service;
 
+import com.portafolio.portafolio_backen.exception.ValidationException;
 import com.portafolio.portafolio_backen.model.Experience;
 import com.portafolio.portafolio_backen.repository.IExperienceRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.validation.BeanPropertyBindingResult;
+import org.springframework.validation.BindingResult;
+import org.springframework.validation.Validator;
 
 import java.util.List;
 import java.util.Optional;
@@ -12,39 +17,34 @@ import java.util.Optional;
 public class ExperienceServiceImpl implements IExperienceService {
 
     private final IExperienceRepository experienceRepository;
+    private final Validator validator;
 
-    public ExperienceServiceImpl(IExperienceRepository experienceRepository) {
+    public ExperienceServiceImpl(IExperienceRepository experienceRepository, Validator validator) {
         this.experienceRepository = experienceRepository;
+        this.validator = validator;
     }
 
     @Override
+    @Transactional
     public Experience save(Experience experience) {
-        if (experience.getStartDate() == null) {
-            throw new IllegalArgumentException("La fecha de inicio de la experiencia no puede estar vacía.");
-        }
-        // Validación 2: La fecha de inicio no puede ser posterior a la de fin (solo si end_date no es nula)
-        if (experience.getEndDate() != null
-                && experience.getStartDate().isAfter(experience.getEndDate())
-        ) {
-            throw new IllegalArgumentException("La fecha de inicio de la experiencia no puede ser posterior a la fecha de fin.");
-        }
-        // Validaciones 3 y 4 (ya estaban bien):
-        if (experience.getJobTitle() == null || experience.getJobTitle().trim().isEmpty()) {
-            throw new IllegalArgumentException("El título del trabajo no puede estar vacío.");
-        }
-        if (experience.getCompanyName() == null || experience.getCompanyName().trim().isEmpty()) {
-            throw new IllegalArgumentException("El nombre de la compañía no puede estar vacío.");
+        BindingResult result = new BeanPropertyBindingResult(experience, "experencia");
+        validator.validate(experience, result);
+
+        if (result.hasErrors()) {
+            throw new ValidationException(result);
         }
         return experienceRepository.save(experience);
     }
 
     @Override
+    @Transactional(readOnly = true)
     public Optional<Experience> findId(Long id) {
 
         return experienceRepository.findId(id);
     }
 
     @Override
+    @Transactional(readOnly = true)
     public List<Experience> findAll() {
         return experienceRepository.findAll();
     }
@@ -56,6 +56,7 @@ public class ExperienceServiceImpl implements IExperienceService {
     }
 
     @Override
+    @Transactional(readOnly = true)
     public List<Experience> findByPersonalInfoId(Long personalInfoId) {
         return experienceRepository.findByPersonalInfoId(personalInfoId);
     }

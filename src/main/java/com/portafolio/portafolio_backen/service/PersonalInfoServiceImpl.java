@@ -3,13 +3,11 @@ package com.portafolio.portafolio_backen.service;
 import com.portafolio.portafolio_backen.exception.ValidationException;
 import com.portafolio.portafolio_backen.model.PersonalInfo;
 import com.portafolio.portafolio_backen.repository.IPersonaInfoRepository;
-import com.sun.jdi.connect.VMStartException;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.validation.BeanPropertyBindingResult;
 import org.springframework.validation.BindingResult;
 import org.springframework.validation.Validator;
-
-import java.sql.SQLOutput;
 import java.util.List;
 import java.util.Optional;
 
@@ -26,6 +24,7 @@ public class PersonalInfoServiceImpl implements IPersonalInfoService {
 
 
     @Override
+    @Transactional
     public PersonalInfo save(PersonalInfo personalInfo) {
         BindingResult result = new BeanPropertyBindingResult(personalInfo, "personalInfo");
 
@@ -38,16 +37,19 @@ public class PersonalInfoServiceImpl implements IPersonalInfoService {
     }
 
     @Override
+    @Transactional(readOnly = true)
     public Optional<PersonalInfo> findById(Long id) {
         return personaInfoRepository.findById(id);
     }
 
     @Override
+    @Transactional(readOnly = true)
     public List<PersonalInfo> finAll() {
         return personaInfoRepository.findAll();
     }
 
     @Override
+    @Transactional
     public void deleteById(Long id) {
         personaInfoRepository.deleteById(id);
     }
