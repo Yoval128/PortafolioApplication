@@ -1,5 +1,7 @@
 package com.portafolio.portafolio_backen.model;
 
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 import lombok.AllArgsConstructor;
@@ -15,12 +17,8 @@ public class Skill {
     private Long id; //Clave Primaria
     @NotBlank(message = "El nombre no puede estar vacio")
     private String name;
-    @NotBlank(message = "El porcentaje no puede estar vacio")
-    @Size(
-            min = 1,
-            max = 100,
-            message = "El porsentaje debe ser de {min} a {max}"
-    )
+    @Min(value = 1, message = "El porcentaje minimo debe ser 1")
+    @Max(value = 100, message = "El porcentaje maximo debe ser 100")
     private Integer levelPercentage;
     @NotBlank(message = "El icono no puede estar vacio")
     private String iconClass;

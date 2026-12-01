@@ -19,7 +19,6 @@ public class Experience {
     private String jobTitle;
     @NotBlank(message = "El Nombre de la compañia no puede ir vacio")
     private String companyName;
-    @NotBlank(message = "La fecha de inicio es obligatoria")
     @PastOrPresent(message = "La fecha no puede ser futura")
     private LocalDate startDate;
     @PastOrPresent(message = "La fecha no puede ser anterior")

@@ -79,7 +79,7 @@ public class SkillRepositoryImpl implements ISkillRepository {
 
     @Override
     public Optional<Skill> findById(Long id) {
-        String sql = "SELECT* FROM WHERE id = ?";
+        String sql = "SELECT * FROM skills WHERE id = ?";
         try {
             return Optional.ofNullable(jdbcTemplate.queryForObject(sql, skillRowMapper, id));
         } catch (EmptyResultDataAccessException e) {

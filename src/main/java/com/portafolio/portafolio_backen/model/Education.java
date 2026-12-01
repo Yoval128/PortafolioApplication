@@ -18,7 +18,6 @@ public class Education {
     private String degree;
     @NotBlank(message = "El nombre de la institucion no puede estar vacio")
     private String institution;
-    @NotBlank(message = "La fecha no puede estar vacia")
     @PastOrPresent(message ="La fecha de inicio no puede ser futura")
     private LocalDate startDate;
     @PastOrPresent(message = "La fecha no puedee ser futuro")

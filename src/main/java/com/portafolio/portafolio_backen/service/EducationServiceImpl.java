@@ -15,13 +15,14 @@ import java.util.Optional;
 @Service
 public class EducationServiceImpl implements IEducationService {
 
-    public EducationServiceImpl(IEducationRepository educationRepository) {
-        this.educationRepository = educationRepository;
-    }
 
     private final IEducationRepository educationRepository;
-    private Validator validator;
+    private final Validator validator;
 
+    public EducationServiceImpl(IEducationRepository educationRepository, Validator validator) {
+        this.educationRepository = educationRepository;
+        this.validator = validator;
+    }
 
     @Override
     @Transactional
