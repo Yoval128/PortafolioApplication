@@ -24,5 +24,6 @@ public class Education {
     private LocalDate endDate; // Puede ser nulo
     @NotBlank(message = "La descripccion no puede ir vacio")
     private String Description;
+
     private Long personalInfoId;
 }
