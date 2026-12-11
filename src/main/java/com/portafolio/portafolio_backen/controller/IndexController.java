@@ -22,10 +22,10 @@ public class IndexController {
     public String showIndex(Model model) {
         System.out.println("Mostrando la pagina de inicio...");
 
-        model.addAttribute("personalInfo", personalInfoService.finAll());
-        model.addAttribute("education", educationService.findAll());
-        model.addAttribute("skill", skillService.findAll());
-        model.addAttribute("experience", experienceService.findAll());
+        model.addAttribute("personalInfo", personalInfoService.finAll().getFirst());
+        model.addAttribute("educationList", educationService.findAll());
+        model.addAttribute("skillList", skillService.findAll());
+        model.addAttribute("experienceList", experienceService.findAll());
 
         return "index";
     }
