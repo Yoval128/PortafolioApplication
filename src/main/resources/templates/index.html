@@ -1,14 +1,20 @@
 <!doctype html>
-<html lang="en">
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Document</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/general.css">
+    <title>YovalDev</title>
 </head>
 <body>
 <div th:insert="fragments/header :: header"></div>
 <main>
     <h3>Portafolio Yoval Dev</h3>
+    <div class="container">
+        <div th:insert="sections/skill-section :: skills"></div>
+    </div>
 </main>
 <div th:insert="fragments/footer :: footer"></div>
 </body>
