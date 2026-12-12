@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+
+<body>
+    <section id="experience" th:fragment="experience">
+        <h2> Experiencia </h2>
+        <div class="experience-timeline">
+            <div class="timeline-item" th:each="exp : ${experienceList}">
+                <h3 th:text="${exp.jobTitle}"></h3>
+                <p th:text="${exp.companyName}"></p>
+                <p class="timeline-date" th:text="${exp.startDate} +' - ' + ${exp.endDate} "></p>
+                <p th:text="${exp.description}"></p>
+            </div>
+        </div>
+    </section>
+</body>
+
+</html>
