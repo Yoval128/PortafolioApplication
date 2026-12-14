@@ -25,22 +25,22 @@ public class FileStorageService {
         String originalFilename = file.getOriginalFilename();
         String extension = "";
 
-        if(originalFilename!=null){
+        if (originalFilename != null) {
             int doIndex = originalFilename.lastIndexOf('.');
-            if(doIndex>0){
+            if (doIndex > 0) {
                 extension = originalFilename.substring(doIndex);
             }
         }
 
         //Nombre del archivo y la extencion
-        String fileName = UUID.randomUUID().toString() + "." + extension;
+        String fileName = UUID.randomUUID().toString() + extension;
 
         //Creacion de la ruta
-        Path filePath = Paths.get(uploadDir + fileName).normalize();
+        Path filePath = Paths.get(uploadDir , fileName).normalize();
         //Copia del archivo al destinp
-        Files.copy(file.getInputStream(), filePath);
+        Files.copy(file.getInputStream(), filePath, StandardCopyOption.REPLACE_EXISTING);
         //retorno de la url
-        return "/img/project/" + fileName;
+        return "/img/projects/" + fileName;
     }
 
 }
