@@ -43,8 +43,14 @@ public class ProjectController {
     @PostMapping("/save")
     public String saveProject(@Valid @ModelAttribute("projectDto") ProjectDto projectDto, BindingResult result,
                               @RequestParam("file") MultipartFile file
-    ){
+    ) {
+        if (file.isEmpty()) {
+            result.rejectValue("imageUrl", "file.required", "La imegn del proyecto es obligatorio");
+        }
 
+        if (result.hasErrors()) {
+            return "projects/form-project";
+        }
         try {
             String imageUrl = fileStorageService.storeFile(file);
 
