@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/general.css">
+    <link rel="stylesheet" href="/css/style-list.css">
+    <link rel="stylesheet" href="/css/style-form-project.css">
+    <title>Formulario</title>
+</head>
+<body>
+<header>
+    <div class="container">
+        <div th:insert="fragments/nav :: nav"></div>
+    </div>
+</header>
+
+<main>
+    <div class="container">
+        <section id="contact">
+
+            <h1>Formulario de projectos</h1>
+            <form class="contact-form" th:action="@{/projects/save}" th:object="${projectDto}" method="post" enctype="multipart/form-data">
+                    <input type="text" name="title" id="title" th:field="*{title}" required>
+                    <input type="text" name="description" id="description" th:field="*{description}" required>
+                    <input type="file" name="file" id="file" required>
+               <input type="text" name="projectUrl" id="projectUrl" th:field="*{projectUrl}">
+                   <input type="number" name="personalInfoId" id="personalInfoId" th:field="*{personalInfoId}" required>
+                 <button type="submit">Guardar</button>
+
+            </form>
+        </section>
+    </div>
+</main>
+
+<div th:insert="fragments/footer :: footer"></div>
+</body>
+</html>
