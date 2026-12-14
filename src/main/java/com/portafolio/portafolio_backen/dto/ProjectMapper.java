@@ -12,6 +12,7 @@ public class ProjectMapper {
         ProjectDto projectDto = new ProjectDto();
 
         projectDto.setId(project.getId());
+        projectDto.setTitle(project.getTitle());
         projectDto.setDescription(project.getDescription());
         projectDto.setImageUrl(project.getImageUrl());
         projectDto.setProjectUrl(project.getProjectUrl());
@@ -28,6 +29,7 @@ public class ProjectMapper {
         Project project = new Project();
 
         project.setId(dto.getId());
+        project.setTitle(dto.getTitle());
         project.setDescription(dto.getDescription());
         project.setImageUrl(dto.getImageUrl());
         project.setProjectUrl(dto.getProjectUrl());
