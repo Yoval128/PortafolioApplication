@@ -35,13 +35,13 @@ public class ProjectRepositoryImpl implements IProjectRepository {
 
     @Override
     public List<Project> findAll() {
-        String sql = "SELECT * FROM project";
+        String sql = "SELECT * FROM projects";
         return jdbcTemplate.query(sql, rowMapper);
     }
 
     @Override
     public Optional<Project> findById(Long id) {
-        String sql = "SELECT * FROM project WHERE id = ?";
+        String sql = "SELECT * FROM projects WHERE id = ?";
         try {
             return Optional.ofNullable
                     (jdbcTemplate.queryForObject(
@@ -57,9 +57,9 @@ public class ProjectRepositoryImpl implements IProjectRepository {
     public Project save(Project project) {
         if (project.getId() == null) {
             String sql = """
-                    INSERT INTO project (
+                    INSERT INTO projects (
                     title,
-                    description,,
+                    description,
                     image_url,
                     project_url,
                     personal_info_id
@@ -86,7 +86,7 @@ public class ProjectRepositoryImpl implements IProjectRepository {
 
         } else {
             String sql = """
-                    UPDATE project SET
+                    UPDATE projects SET
                     title = ?,
                     description = ?,
                     image_url = ?,
@@ -109,7 +109,7 @@ public class ProjectRepositoryImpl implements IProjectRepository {
 
     @Override
     public void deleteById(Long id) {
-        jdbcTemplate.update("DELETE FROM project WHERE id = ?", id);
+        jdbcTemplate.update("DELETE FROM projects WHERE id = ?", id);
 
     }
 }
