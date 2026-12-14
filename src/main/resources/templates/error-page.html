@@ -1,0 +1,31 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/general.css">
+    <link rel="stylesheet" href="css/style-list">
+    <title>Error</title>
+</head>
+<body>
+<header>
+    <div class="container">
+
+        <div th:insert="fragments/nav :: nav"></div>
+        <div th:insert="sections/personal-info-section :: hero"></div>
+    </div>
+
+</header>
+<main>
+    <section class="container">
+        <section class="error-page">
+            <h2>Lo sentuimo ha orcuurdo un erro</h2>
+            <p>No pudomos procesar tu solictud en este momentoo. por favor inetenbte de nuevo mas tarde</p>
+            <a th:href="@{/projects}"></a>
+        </section>
+    </section>
+</main>
+<div th:insert="fragments/footer :: footer"></div>
+</body>
+</html>
