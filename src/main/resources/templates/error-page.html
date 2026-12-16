@@ -12,8 +12,8 @@
 <header>
     <div class="container">
 
-        <div th:insert="fragments/nav :: nav"></div>
-        <div th:insert="sections/personal-info-section :: hero"></div>
+        <div th:insert="~{fragments/nav :: nav}"></div>
+        <div th:insert="~{sections/personal-info-section :: hero}"></div>
     </div>
 
 </header>
@@ -26,6 +26,6 @@
         </section>
     </section>
 </main>
-<div th:insert="fragments/footer :: footer"></div>
+<div th:insert="~s{fragments/footer :: footer}"></div>
 </body>
 </html>

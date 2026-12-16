@@ -12,7 +12,7 @@
 <body>
 <header>
     <div class="container">
-        <div th:insert="fragments/nav :: nav"></div>
+        <div th:insert="~{fragments/nav :: nav}"></div>
     </div>
 </header>
 <main>
@@ -45,6 +45,6 @@
     </div>
 </main>
 
-<div th:insert="fragments/footer :: footer"></div>
+<div th:insert="~{fragments/footer :: footer}"></div>
 </body>
 </html>

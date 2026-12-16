@@ -57,3 +57,8 @@ footer a {
 footer a:hover {
     text-decoration: underline;
 }
+
+.line-white{
+    padding: 40px 0;
+    border-bottom: 1px solid #ddd;
+}
