@@ -59,19 +59,21 @@ public class SkillRepositoryImpl implements ISkillRepository {
             skill.setId(Objects.requireNonNull(keyHolder.getKey()).longValue());
         } else {
             //Metodo update
-            String sql = "UPDATE skills SET " +
-                    "name=  ?, " +
-                    "level_percentage= ? ," +
-                    " icon_class = ?. " +
-                    "personal_info_id = ? " +
-                    "WHERE id = ?;";
+            String sql = """
+                    UPDATE skills SET
+                    name=  ?,
+                    level_percentage= ?,
+                    icon_class = ?,
+                    personal_info_id = ?
+                    WHERE id = ?;
+                    """;
 
             jdbcTemplate.update(sql,
-                    skill.getId(),
                     skill.getName(),
                     skill.getLevelPercentage(),
                     skill.getIconClass(),
-                    skill.getPersonalInfoId());
+                    skill.getPersonalInfoId(),
+                    skill.getId());
         }
 
         return skill;
@@ -102,6 +104,6 @@ public class SkillRepositoryImpl implements ISkillRepository {
     @Override
     public List<Skill> findByPersonalInfo(Long personalInfoId) {
         String sql = "SELECT * FROM skills WHERE personal_Info_id = ?";
-        return jdbcTemplate.query(sql, skillRowMapper,personalInfoId);
+        return jdbcTemplate.query(sql, skillRowMapper, personalInfoId);
     }
 }
