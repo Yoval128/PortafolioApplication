@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/general.css">
+    <link rel="stylesheet" href="/css/style-list.css">
+    <link rel="stylesheet" href="/css/list.css">
+    <link rel="stylesheet" href="/css/style-form-project.css">
+    <title>Skills</title>
+  </head>
+  <body>
+    <header>
+      <div class="container">
+        <div th:insert="~{fragments/nav :: nav}"></div>
+      </div>
+    </header>
+    <main>
+      <div class="container">
+        <section class="admin-section">
+          <div class="admin-sections">
+            <a href="@{/skills/new}">Crear una nueva habilidad</a>
+            <a href="@{/logout}">Cerrar sesión</a>
+          </div>
+          <h2>Listado de habilidades</h2>
+
+          <div th:if="${message}" class="message-success">
+            <p th:text="${message}"></p>
+          </div>
+          <div th:if="${error}" class="message-error">
+            <p th:text="${error}"></p>
+          </div>
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Id</th>
+                <th>Nombre</th>
+                <th>Porcentaje</th>
+                <th>Icono</th>
+                <th>Id info Personal</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr th:each="skill : ${skills}">
+                <td th:text="${skill.id}"></td>
+                <td th:text="${skill.name}"></td>
+                <td th:text="${skill.levelPercentage}"></td>
+                <td th:text="${skill.iconClass}"></td>
+                <td th:text="${skill.personalInfoId}"></td>
+                <td>
+                  <a th:href="@{/skills/edit/{id}(id=${skill.id})}">Editar</a>
+                  <form
+                    th:action="@{/skills/delete/{id}(id=${skill.id})}"
+                    method="post"
+                    style="display: inline"
+                  >
+                    <button
+                      type="submit"
+                      class="btn-delete"
+                      onclick="
+                        return confirm(
+                          'Estas segura de que quieres elimnar esta skill',
+                        );
+                      "
+                    >
+                      Eliminar
+                    </button>
+                  </form>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <p th:if="${skills.isEmpty()}">No hay habilidades registradas.</p>
+        </section>
+      </div>
+    </main>
+    <div th:insert="~{fragments/footer :: footer}"></div>
+  </body>
+</html>
