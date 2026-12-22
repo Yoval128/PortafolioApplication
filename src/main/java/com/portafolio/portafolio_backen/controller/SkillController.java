@@ -16,7 +16,7 @@ import java.util.List;
 import java.util.Optional;
 
 @Controller
-@RequestMapping
+@RequestMapping("/skills")
 @RequiredArgsConstructor
 public class SkillController {
 
@@ -50,8 +50,9 @@ public class SkillController {
         try {
             Skill skill = SkillMapper.toEntity(skillDto);
             skillService.save(skill);
-            return "redirect:/skills/";
+            return "redirect:/skills";
         } catch (Exception e) {
+            e.printStackTrace();
             return "error-page";
         }
     }
