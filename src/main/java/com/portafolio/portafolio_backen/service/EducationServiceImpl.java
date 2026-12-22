@@ -1,12 +1,9 @@
 package com.portafolio.portafolio_backen.service;
 
-import com.portafolio.portafolio_backen.exception.ValidationException;
 import com.portafolio.portafolio_backen.model.Education;
 import com.portafolio.portafolio_backen.repository.IEducationRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.validation.BeanPropertyBindingResult;
-import org.springframework.validation.BindingResult;
 import org.springframework.validation.Validator;
 
 import java.util.List;
@@ -17,21 +14,15 @@ public class EducationServiceImpl implements IEducationService {
 
 
     private final IEducationRepository educationRepository;
-    private final Validator validator;
 
     public EducationServiceImpl(IEducationRepository educationRepository, Validator validator) {
         this.educationRepository = educationRepository;
-        this.validator = validator;
     }
 
     @Override
     @Transactional
     public Education save(Education education) {
-        BindingResult result = new BeanPropertyBindingResult(education, "education");
-        validator.validate(education, result);
-        if (result.hasErrors()) {
-            throw new ValidationException(result);
-        }
+
         return educationRepository.save(education);
     }
 
