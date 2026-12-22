@@ -39,7 +39,7 @@ public class EducationController {
     }
 
     @PostMapping("/save")
-    public String saveEducation(@Valid @ModelAttribute("educationDto") EducationDto edducationDto,
+    public String saveEducation(@Valid @ModelAttribute("educationDto") EducationDto educationDto,
                                 BindingResult result) {
 
         if (result.hasErrors()) {
@@ -47,7 +47,7 @@ public class EducationController {
         }
 
         try {
-            Education education = EducationMapper.toEntity(edducationDto);
+            Education education = EducationMapper.toEntity(educationDto);
             educationServiceImpl.save(education);
             return "redirect:/education";
         } catch (Exception e) {
