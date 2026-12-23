@@ -1,51 +1,98 @@
 <!doctype html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="/css/style.css">
-    <link rel="stylesheet" href="/css/general.css">
-    <link rel="stylesheet" href="/css/style-list.css">
-    <link rel="stylesheet" href="/css/style-form-project.css">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/general.css" />
+    <link rel="stylesheet" href="/css/style-list.css" />
+    <link rel="stylesheet" href="/css/style-form-project.css" />
     <title>Formulario</title>
-</head>
-<body>
-<header>
-    <div class="container">
+  </head>
+  <body>
+    <header>
+      <div class="container">
         <div th:insert="fragments/nav :: nav"></div>
-    </div>
-</header>
+      </div>
+    </header>
 
-<main>
-    <div class="container">
+    <main>
+      <div class="container">
         <section id="contact">
+          <h1
+            th:text="${education.id == null ? 'Crear nueva Educacion' : 'Editar Educacion'}"
+          >
+            Formulario de projectos
+          </h1>
+          <form
+            class="contact-form"
+            th:action="@{/projects/save}"
+            th:object="${projectDto}"
+            method="post"
+            enctype="multipart/form-data"
+          >
+            <input
+              type="text"
+              name="title"
+              id="title"
+              th:field="*{title}"
+              required
+            />
+            <div
+              th:if="${#fields.hasErrors('title')}"
+              th:errors="*{title}"
+              class="error-message"
+            ></div>
 
-            <h1>Formulario de projectos</h1>
-            <form class="contact-form" th:action="@{/projects/save}" th:object="${projectDto}" method="post"
-                  enctype="multipart/form-data">
+            <textarea
+              th:field="*{description}"
+              placeholder="Descripción"
+              rows="6"
+            ></textarea>
+            <div
+              th:if="${#fields.hasErrors('description')}"
+              th:errors="*{description}"
+              class="error-message"
+            ></div>
 
-                <input type="text" name="title" id="title" th:field="*{title}" required>
-                <div th:if="${#fields.hasErrors('title')}" th:errors="*{title}" class="error-message"></div>
+            <input type="file" name="file" id="file" required />
+            <div
+              th:if="${#fields.hasErrors('imageUrl')}"
+              th:errors="*{imageUrl}"
+              class="error-message"
+            ></div>
 
-                <textarea th:field="*{description}" placeholder="Descripción" rows="6"></textarea>
-                <div th:if="${#fields.hasErrors('description')}" th:errors="*{description}" class="error-message"></div>
+            <input
+              type="text"
+              name="projectUrl"
+              id="projectUrl"
+              th:field="*{projectUrl}"
+            />
+            <div
+              th:if="${#fields.hasErrors('projectUrl')}"
+              th:errors="*{projectUrl}"
+              class="error-message"
+            ></div>
+            '
+            <input
+              type="number"
+              name="personalInfoId"
+              id="personalInfoId"
+              th:field="*{personalInfoId}"
+              required
+            />
+            <div
+              th:if="${#fields.hasErrors('personalInfoId')}"
+              th:errors="*{personalInfoId}"
+              class="error-message"
+            ></div>
 
-                <input type="file" name="file" id="file" required>
-                <div th:if="${#fields.hasErrors('imageUrl')}" th:errors="*{imageUrl}" class="error-message"></div>
-
-                <input type="text" name="projectUrl" id="projectUrl" th:field="*{projectUrl}">
-                <div th:if="${#fields.hasErrors('projectUrl')}" th:errors="*{projectUrl}" class="error-message"></div>
-'
-                <input type="number" name="personalInfoId" id="personalInfoId" th:field="*{personalInfoId}" required>
-                <div th:if="${#fields.hasErrors('personalInfoId')}" th:errors="*{personalInfoId}" class="error-message"></div>
-
-                <button type="submit">Guardar</button>
-
-            </form>
+            <button type="submit">Guardar</button>
+          </form>
         </section>
-    </div>
-</main>
+      </div>
+    </main>
 
-<div th:insert="~{fragments/footer :: footer}"></div>
-</body>
+    <div th:insert="~{fragments/footer :: footer}"></div>
+  </body>
 </html>
