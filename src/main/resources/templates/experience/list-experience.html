@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/general.css">
+    <link rel="stylesheet" href="/css/style-list.css">
+
+    <title>Lista de Proyectos</title>
+</head>
+<body>
+<header>
+    <div class="container">
+        <div th:insert="~{fragments/nav :: nav}"></div>
+    </div>
+</header>
+<main>
+    <div class="container">
+        <section class="admin-section">
+
+            <h1>Experiencias Guardados</h1>
+            <a th:href="@{experience/new-experience}">Crear nueva experecia</a>
+            <table class="admin-table">
+                <thead>
+                <tr>
+                    <th>Id</th>
+                    <th>Trabajo</th>
+                    <th>Compania</th>
+                    <th>Fecha de inicio</th>
+                    <th>Fecha Final</th>
+                    <th>Descripccion</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="experience : ${experienceDto}">
+                    <td th:text="${experience.id}"></td>
+                    <td th:text="${experience.jobTitle}"></td>
+                    <td th:text="${experience.companyName}"></td>
+                    <td th:text="${#temporals.format(experience.startDate, 'dd-MM-yyyy')}"></td>
+                    <td th:text="${experience.endDate != null ? #temporals.format(experience.endDate, 'dd-MM-yyyy') : 'Actual'}"></td>
+                    <td th:text="${experience.description}"></td>
+                    <td>
+                        <a th:href="@{/experience/edit/{id}(id=${experience.id})}">Editar</a>
+                        <form
+                                th:action="@{/experience/delete/{id}(id=${experience.id})}"
+                                method="post"
+                                style="display: inline"
+                        >
+                            <button
+                                    type="submit"
+                                    class="btn-delete"
+                                    onclick="
+                        return confirm(
+                          'Estas segura de que quieres elimnar esta education',
+                        );
+                      "
+                            >
+                                Eliminar
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </section>
+    </div>
+</main>
+
+<div th:insert="~{fragments/footer :: footer}"></div>
+</body>
+</html>
