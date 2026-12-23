@@ -18,7 +18,7 @@ public class Education {
     private String institution;
     private LocalDate startDate;
     private LocalDate endDate; // Puede ser nulo
-    private String Description;
+    private String description;
 
     private Long personalInfoId;
 }
