@@ -32,7 +32,7 @@ public class ExperienceRepositoryImpl implements IExperienceRepository {
         experience.setStartDate(rs.getObject("start_date", LocalDate.class));
         experience.setEndDate(rs.getObject("end_date", LocalDate.class));
         experience.setDescription(rs.getString("description"));
-        experience.setId(rs.getLong("personal_info_id"));
+        experience.setPersonalInfoId(rs.getLong("personal_info_id"));
 
         return experience;
     };
