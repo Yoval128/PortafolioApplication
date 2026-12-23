@@ -8,7 +8,7 @@ public class ExperienceMapper {
             return null;
         }
         ExperienceDto dto = new ExperienceDto();
-        dto.setId(dto.getId());
+        dto.setId(experience.getId());
         dto.setJobTitle(experience.getJobTitle());
         dto.setCompanyName(experience.getCompanyName());
         dto.setStartDate(experience.getStartDate());
