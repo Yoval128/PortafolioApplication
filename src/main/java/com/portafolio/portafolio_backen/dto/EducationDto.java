@@ -22,7 +22,7 @@ public class EducationDto {
     @PastOrPresent(message = "La fecha no puedee ser futuro")
     private LocalDate endDate; // Puede ser nulo
     @NotBlank(message = "La descripccion no puede ir vacio")
-    private String Description;
+    private String description;
 
     private Long personalInfoId;
 }
