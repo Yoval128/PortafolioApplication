@@ -33,7 +33,7 @@ public class ExperienceController {
         return "experience/list-experience";
     }
 
-    @GetMapping()
+    @GetMapping("/new-experience")
     public String showCreateForm(Model model) {
         model.addAttribute("experienceDto", new ExperienceDto());
         return "experience/form-experience";
