@@ -2,15 +2,16 @@ package com.portafolio.portafolio_backen.dto;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.PastOrPresent;
+import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import lombok.RequiredArgsConstructor;
 
 import java.time.LocalDate;
 
 @Data
-@RequiredArgsConstructor
 @NoArgsConstructor
+@AllArgsConstructor
+
 public class ExperienceDto {
     private Long id;
     @NotBlank(message = "El titulo de trabajo no puede ir vacio")
