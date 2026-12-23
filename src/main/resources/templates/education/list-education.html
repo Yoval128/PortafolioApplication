@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+
+</body>
+</html><!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/general.css">
+    <link rel="stylesheet" href="/css/style-list.css">
+
+    <title>Lista de Proyectos</title>
+</head>
+<body>
+<header>
+    <div class="container">
+        <div th:insert="~{fragments/nav :: nav}"></div>
+    </div>
+</header>
+<main>
+    <div class="container">
+        <section class="admin-section">
+
+            <h1>Experiencias Guardados</h1>
+            <a th:href="@{education/new-education}">Crear nueva educacion</a>
+            <table class="admin-table">
+                <thead>
+                <tr>
+                    <th>Id</th>
+                    <th>Titulo</th>
+                    <th>Institucion</th>
+                    <th>Fecha de inicio</th>
+                    <th>Fecha Final</th>
+                    <th>Descripccion</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="education : ${educationDto}">
+                    <th th:text="${education.id}"></th>
+                    <td th:text="${education.degree}"></td>
+                    <td th:text="${education.institution}"></td>
+                    <td th:text="${education.startDate}"></td>
+                    <td th:text="${education.endDate}"></td>
+                    <td th:text="${education.description}"></td>
+                    <td>
+                        <a th:href="@{/education/edit/{id}(id=${education.id})}">Editar</a>
+                        <form
+                                th:action="@{/education/delete/{id}(id=${education.id})}"
+                                method="post"
+                                style="display: inline"
+                        >
+                            <button
+                                    type="submit"
+                                    class="btn-delete"
+                                    onclick="
+                        return confirm(
+                          'Estas segura de que quieres elimnar esta education',
+                        );
+                      "
+                            >
+                                Eliminar
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                                </tbody>
+            </table>
+        </section>
+    </div>
+</main>
+
+<div th:insert="~{fragments/footer :: footer}"></div>
+</body>
+</html>
