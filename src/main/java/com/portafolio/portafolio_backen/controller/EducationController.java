@@ -28,11 +28,11 @@ public class EducationController {
         List<EducationDto> educationDto = educationList.
                 stream().map(EducationMapper::toDto)
                 .toList();
-        model.addAttribute("education", educationDto);
+        model.addAttribute("educationDto", educationDto);
         return "education/list-education";
     }
 
-    @GetMapping()
+    @GetMapping("/new-education")
     public String showCreateForm(Model model) {
         model.addAttribute("educationDto", new EducationDto());
         return "education/form-education";
