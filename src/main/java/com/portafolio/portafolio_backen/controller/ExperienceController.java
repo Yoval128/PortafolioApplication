@@ -25,9 +25,22 @@ public class ExperienceController {
     @GetMapping()
     public String listExperience(Model model) {
         List<Experience> experienceList = experienceServiceImpl.findAll();
+
+//        System.out.println("---- ENTIDADES ----");
+//
+//        experienceList.forEach(e ->
+//                System.out.println("ID Entity: " + e.getId())
+//        );
+
         List<ExperienceDto> experienceDto = experienceList
                 .stream().map(ExperienceMapper::toDto)
                 .toList();
+
+//        System.out.println("---- DTO ----");
+//
+//        experienceDto.forEach(e ->
+//                System.out.println("ID DTO: " + e.getId())
+//        );
 
         model.addAttribute("experienceDto", experienceDto);
         return "experience/list-experience";
@@ -41,7 +54,7 @@ public class ExperienceController {
 
     @PostMapping("/save")
     public String saveExperience(@Valid @ModelAttribute("experienceDto") ExperienceDto experienceDto,
-                                BindingResult result) {
+                                 BindingResult result) {
 
         if (result.hasErrors()) {
             return "experience/form-experience";
@@ -88,6 +101,6 @@ public class ExperienceController {
         } catch (Exception e) {
             redirectAttributes.addFlashAttribute("errorMessage", "Experiences delete failed" + e.getMessage());
         }
-        return "redirect:/experiences";
+        return "redirect:/experience";
     }
 }
