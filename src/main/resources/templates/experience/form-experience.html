@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="/css/general.css">
     <link rel="stylesheet" href="/css/style-list.css">
     <link rel="stylesheet" href="/css/style-form-project.css">
-    <title>Formulario</title>
+    <title>Formulario de experiencia</title>
 </head>
 <body>
 <header>
@@ -18,19 +18,23 @@
 
 <main>
     <div class="container">
-        <section id="contact">
+        <section class="admin-section" id="experience-admin">
 
-            <h1 th:text="${experienceDto.id == null ? 'Crear nueva experiencia Laboral' : 'Editar Experiencia LABORAL'}">
-                Formulario de Experiencia</h1>
+            <div class="admin-actions">
+                <a th:href="@{/experience}">Volver a la lista de experiencias</a>
+                <a th:href="@{/logout}">Cerrar sesión</a>
+            </div>
+            <h2 th:text="${experienceDto.id == null ? 'Crear nueva experiencia laboral' : 'Editar experiencia laboral'}">
+                Formulario de experiencia</h2>
             <form class="contact-form" th:action="@{/experience/save}" th:object="${experienceDto}" method="post"
                   enctype="multipart/form-data">
 
                 <input type="hidden" th:field="*{id}">
 
-                <input type="text" name="jobTitle" id="jobTitle" th:field="*{jobTitle}" placeholder="Titulo" required>
+                <input type="text" name="jobTitle" id="jobTitle" th:field="*{jobTitle}" placeholder="Puesto o cargo" required>
                 <div th:if="${#fields.hasErrors('jobTitle')}" th:errors="*{jobTitle}" class="error-message"></div>
 
-                <input type="text" name="companyName" id="companyName" th:field="*{companyName}"   placeholder="Compania" required>
+                <input type="text" name="companyName" id="companyName" th:field="*{companyName}" placeholder="Empresa" required>
                 <div th:if="${#fields.hasErrors('companyName')}" th:errors="*{companyName}" class="error-message"></div>
 
                 <label for="startDate">Fecha de Inicio:</label>
@@ -41,10 +45,9 @@
                 <input type="date" id="endDate" th:field="*{endDate}">
                 <div th:if="${#fields.hasErrors('endDate')}" th:errors="*{endDate}" class="error-message"></div>
 
-                <input type="text" name="description" id="description" th:field="*{description}" placeholder="Descrpccion" required>
+                <input type="text" name="description" id="description" th:field="*{description}" placeholder="Descripción" required>
                 <div th:if="${#fields.hasErrors('description')}" th:errors="*{description}" class="error-message"></div>
-                '
-                <input type="number" name="personalInfoId" id="personalInfoId" th:field="*{personalInfoId}" placeholder="ID de la perosna" required>
+                <input type="number" name="personalInfoId" id="personalInfoId" th:field="*{personalInfoId}" placeholder="ID de información personal" required>
                 <div th:if="${#fields.hasErrors('personalInfoId')}" th:errors="*{personalInfoId}"
                      class="error-message"></div>
 

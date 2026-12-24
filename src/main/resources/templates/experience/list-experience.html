@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="/css/general.css">
     <link rel="stylesheet" href="/css/style-list.css">
 
-    <title>Lista de Proyectos</title>
+    <title>Lista de experiencias laborales</title>
 </head>
 <body>
 <header>
@@ -19,17 +19,21 @@
     <div class="container">
         <section class="admin-section">
 
-            <h1>Experiencias Guardados</h1>
-            <a th:href="@{experience/new-experience}">Crear nueva experecia</a>
+            <h2>Experiencia laboral registrada</h2>
+            <div class="admin-actions">
+                <a th:href="@{/experience/new-experience}">Crear nueva experiencia</a>
+                <a th:href="@{/logout}">Cerrar sesión</a>
+            </div>
             <table class="admin-table">
                 <thead>
                 <tr>
                     <th>Id</th>
-                    <th>Trabajo</th>
-                    <th>Compania</th>
+                    <th>Puesto</th>
+                    <th>Empresa</th>
                     <th>Fecha de inicio</th>
-                    <th>Fecha Final</th>
-                    <th>Descripccion</th>
+                    <th>Fecha final</th>
+                    <th>Descripción</th>
+                    <th>Acciones</th>
                 </tr>
                 </thead>
                 <tbody>
@@ -45,14 +49,14 @@
                         <form
                                 th:action="@{/experience/delete/{id}(id=${experience.id})}"
                                 method="post"
-                                style="display: inline"
+                                class="admin-table-action"
                         >
                             <button
                                     type="submit"
                                     class="btn-delete"
                                     onclick="
                         return confirm(
-                          'Estas segura de que quieres elimnar esta education',
+                          '¿Seguro que deseas eliminar esta experiencia?',
                         );
                       "
                             >

@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="/css/general.css">
     <link rel="stylesheet" href="/css/style-list.css">
     <link rel="stylesheet" href="/css/style-form-project.css">
-    <title>Formulario</title>
+    <title>Formulario de información personal</title>
 </head>
 <body>
 <header>
@@ -18,15 +18,15 @@
 
 <main>
     <div class="container">
-        <section id="admin-section">
+        <section class="admin-section" id="admin-section">
 
             <div class="admin-actions">
                 <a th:href="@{/}">Ver Portfolio Público</a>
-                <a th:href="@{/logout}" class="logout-link">Cerrar Sesión</a>
+                <a th:href="@{/logout}" class="logout-link">Cerrar sesión</a>
             </div>
 
-            <h1 th:text="${personalInfoDto.id == null ? 'Crear nueva informacion' : 'Editar informacion personal'}">
-                Formulario de Informacion personal</h1>
+            <h2 th:text="${personalInfoDto.id == null ? 'Crear información personal' : 'Editar información personal'}">
+                Formulario de información personal</h2>
 
             <div th:if="${message}">
                 <p th:text="${message}"></p>
@@ -51,18 +51,17 @@
                 <div th:if="${#fields.hasErrors('title')}" th:errors="*{title}" class="error-message"></div>
 
                 <div th:if="${#fields.hasErrors('title')}" th:errors="*{title}" class="error-message"></div>
-                '
                 <textarea th:field="*{profileDescription}" placeholder="Descripción de tu perfil (quién soy)" rows="8" required></textarea>
                 <div th:if="${#fields.hasErrors('profileDescription')}" th:errors="*{profileDescription}"
                      class="error-message"></div>
 
                 <input type="text" name="profileImageUrl" id="profileImageUrl" th:field="*{profileImageUrl}"
-                       placeholder="Imgen">
+                       placeholder="URL de la imagen de perfil">
                 <div th:if="${#fields.hasErrors('profileImageUrl')}" th:errors="*{profileImageUrl}"
                      class="error-message"></div>
 
                 <input type="number" name="yearsOfExperience" id="yearsOfExperience" th:field="*{yearsOfExperience}"
-                       placeholder="Años de experienceia" required>
+                       placeholder="Años de experiencia" required>
                 <div th:if="${#fields.hasErrors('yearsOfExperience')}" th:errors="*{yearsOfExperience}"
                      class="error-message"></div>
 
@@ -75,7 +74,7 @@
                      class="error-message"></div>
 
                 <input type="text" name="linkedinUrl" id="linkedinUrl" th:field="*{linkedinUrl}"
-                       placeholder="Linkdinf">
+                       placeholder="URL de LinkedIn">
                 <div th:if="${#fields.hasErrors('linkedinUrl')}" th:errors="*{linkedinUrl}"
                      class="error-message"></div>
 

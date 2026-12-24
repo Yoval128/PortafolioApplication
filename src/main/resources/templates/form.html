@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Formulario de Habilidad</title>
+    <title>Formulario de habilidad</title>
     <link rel="stylesheet" href="/css/general.css">
     <link rel="stylesheet" href="/css/style.css">
     <link rel="stylesheet" href="/css/form-style.css">
@@ -20,10 +20,10 @@
     <div class="container">
         <section class="admin-section">
             <div class="admin-actions">
-                <a th:href="@{/skills}">Volver a la lista de Habilidades</a>
-                <a th:href="@{/logout}">Cerrar Sesión</a>
+                <a th:href="@{/skills}">Volver a la lista de habilidades</a>
+                <a th:href="@{/logout}">Cerrar sesión</a>
             </div>
-            <h2 th:text="${skillDto.id==null ? 'Crear nueva habilidad laboral' : 'Editar habilidad laboral'}" >Formulario de Habilidad</h2>
+            <h2 th:text="${skillDto.id == null ? 'Crear nueva habilidad' : 'Editar habilidad'}">Formulario de habilidad</h2>
 
             <form class="contact-form" method="post" th:action="@{/skills/save}" th:object="${skillDto}">
                 <input type="hidden" th:field="*{id}" />

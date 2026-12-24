@@ -10,7 +10,7 @@
 <body>
     <section id="hero-section" th:fragment="hero">
         <h1>
-            Hola, mundo
+            Hola, soy
             <span th:text="${personalInfo.firstName} + ' ' + ${personalInfo.lastName}"></span>
             <br>
             <span th:text="${personalInfo.title}"></span>
@@ -18,13 +18,12 @@
 
         <div class="profile-image-container">
             <img th:src="${personalInfo.profileImageUrl}"
-                 th:alt="${personalInfo.firstName} + ' Profile Picture'"
+                 th:alt="'Retrato de ' + ${personalInfo.firstName} + ' ' + ${personalInfo.lastName}"
                  class="profile-picture">
         </div>
 
         <p th:text="${personalInfo.profileDescription}"></p>
-        <a href="#projects"></a>
-        <button>Mis Proyectos</button>
+        <a href="#projects"><button type="button">Mis proyectos</button></a>
     </section>
 </body>
 

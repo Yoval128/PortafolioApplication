@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="/css/general.css" />
     <link rel="stylesheet" href="/css/style-list.css" />
 
-    <title>Lista de Proyectos</title>
+    <title>Lista de proyectos</title>
   </head>
   <body>
     <header>
@@ -18,14 +18,17 @@
     <main>
       <div class="container">
         <section class="admin-section">
-          <h1>Projectos Guardados</h1>
-          <a th:href="@{projects/new-project}">Crear nuevo proyecto</a>
+          <h2>Proyectos registrados</h2>
+          <div class="admin-actions">
+            <a th:href="@{/projects/new-project}">Crear nuevo proyecto</a>
+            <a th:href="@{/logout}">Cerrar sesión</a>
+          </div>
           <table class="admin-table">
             <thead>
               <tr>
-                <th>Titulo</th>
-                <th>Descripccion</th>
-                <th>Url del proyecto</th>
+                <th>Título</th>
+                <th>Descripción</th>
+                <th>URL del proyecto</th>
                 <th>Imagen</th>
               </tr>
             </thead>
@@ -39,7 +42,7 @@
                     th:src="@{${project.imageUrl}}"
                     width="150"
                     height="150"
-                    alt="Imagen del proyect"
+                    alt="Vista previa del proyecto"
                   />
                 </td>
               </tr>

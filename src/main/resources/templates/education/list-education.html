@@ -1,13 +1,4 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Title</title>
-</head>
-<body>
-
-</body>
-</html><!doctype html>
+<!doctype html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
@@ -16,7 +7,7 @@
     <link rel="stylesheet" href="/css/general.css">
     <link rel="stylesheet" href="/css/style-list.css">
 
-    <title>Lista de Proyectos</title>
+    <title>Lista de formación académica</title>
 </head>
 <body>
 <header>
@@ -28,22 +19,26 @@
     <div class="container">
         <section class="admin-section">
 
-            <h1>Experiencias Guardados</h1>
-            <a th:href="@{education/new-education}">Crear nueva educacion</a>
+            <h2>Formación académica registrada</h2>
+            <div class="admin-actions">
+                <a th:href="@{/education/new-education}">Crear nueva formación académica</a>
+                <a th:href="@{/logout}">Cerrar sesión</a>
+            </div>
             <table class="admin-table">
                 <thead>
                 <tr>
                     <th>Id</th>
-                    <th>Titulo</th>
-                    <th>Institucion</th>
+                    <th>Título</th>
+                    <th>Institución</th>
                     <th>Fecha de inicio</th>
-                    <th>Fecha Final</th>
-                    <th>Descripccion</th>
+                    <th>Fecha final</th>
+                    <th>Descripción</th>
+                    <th>Acciones</th>
                 </tr>
                 </thead>
                 <tbody>
                 <tr th:each="education : ${educationDto}">
-                    <th th:text="${education.id}"></th>
+                    <td th:text="${education.id}"></td>
                     <td th:text="${education.degree}"></td>
                     <td th:text="${education.institution}"></td>
                     <td th:text="${education.startDate}"></td>
@@ -54,14 +49,14 @@
                         <form
                                 th:action="@{/education/delete/{id}(id=${education.id})}"
                                 method="post"
-                                style="display: inline"
+                                class="admin-table-action"
                         >
                             <button
                                     type="submit"
                                     class="btn-delete"
                                     onclick="
                         return confirm(
-                          'Estas segura de que quieres elimnar esta education',
+                          '¿Seguro que deseas eliminar este registro de educación?',
                         );
                       "
                             >

@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="/css/style-list.css">
     <link rel="stylesheet" href="/css/list.css">
     <link rel="stylesheet" href="/css/style-form-project.css">
-    <title>Skills</title>
+    <title>Habilidades</title>
   </head>
   <body>
     <header>
@@ -18,9 +18,9 @@
     <main>
       <div class="container">
         <section class="admin-section">
-          <div class="admin-sections">
-            <a href="@{/skills/new}">Crear una nueva habilidad</a>
-            <a href="@{/logout}">Cerrar sesión</a>
+          <div class="admin-actions">
+            <a th:href="@{/skills/new}">Crear una nueva habilidad</a>
+            <a th:href="@{/logout}">Cerrar sesión</a>
           </div>
           <h2>Listado de habilidades</h2>
 
@@ -37,7 +37,7 @@
                 <th>Nombre</th>
                 <th>Porcentaje</th>
                 <th>Icono</th>
-                <th>Id info Personal</th>
+                <th>ID de información personal</th>
                 <th>Acciones</th>
               </tr>
             </thead>
@@ -53,14 +53,14 @@
                   <form
                     th:action="@{/skills/delete/{id}(id=${skill.id})}"
                     method="post"
-                    style="display: inline"
+                    class="admin-table-action"
                   >
                     <button
                       type="submit"
                       class="btn-delete"
                       onclick="
                         return confirm(
-                          'Estas segura de que quieres elimnar esta skill',
+                          '¿Seguro que deseas eliminar esta habilidad?',
                         );
                       "
                     >

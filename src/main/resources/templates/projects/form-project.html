@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="/css/general.css" />
     <link rel="stylesheet" href="/css/style-list.css" />
     <link rel="stylesheet" href="/css/style-form-project.css" />
-    <title>Formulario</title>
+    <title>Formulario de proyecto</title>
   </head>
   <body>
     <header>
@@ -18,12 +18,16 @@
 
     <main>
       <div class="container">
-        <section id="contact">
-          <h1
-            th:text="${education.id == null ? 'Crear nueva Educacion' : 'Editar Educacion'}"
+        <section class="admin-section" id="project-admin">
+          <div class="admin-actions">
+            <a th:href="@{/projects}">Volver a la lista de proyectos</a>
+            <a th:href="@{/logout}">Cerrar sesión</a>
+          </div>
+          <h2
+            th:text="${projectDto.id == null ? 'Crear nuevo proyecto' : 'Editar proyecto'}"
           >
-            Formulario de projectos
-          </h1>
+            Formulario de proyecto
+          </h2>
           <form
             class="contact-form"
             th:action="@{/projects/save}"
@@ -36,6 +40,7 @@
               name="title"
               id="title"
               th:field="*{title}"
+              placeholder="Título del proyecto"
               required
             />
             <div
@@ -73,12 +78,12 @@
               th:errors="*{projectUrl}"
               class="error-message"
             ></div>
-            '
             <input
               type="number"
               name="personalInfoId"
               id="personalInfoId"
               th:field="*{personalInfoId}"
+              placeholder="ID de información personal"
               required
             />
             <div
