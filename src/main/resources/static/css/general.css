@@ -1,27 +1,22 @@
 @import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
-
-:root {
-    --color-primary-gold: #E6F288;
-    --color-secondary-green: #7E8C70;
-    --color-primary-sky: #6581A6;
+:root{
+    --color-primary-gold:#E6F288;
+    --color-secondary-green:#7E8C70;
+    --color-primary-sky:#6581A6;
     --color-blue: #2A4B8C;
     --color-dark: #0E1426;
-    --color-white: #ffffff;
+    --color-white:#ffffff;
 }
 
-html, body {
-    height: 100%;
-    min-height: 100vh;
+html, body{
+    height:100%;
+    min-height:100vh;
     font-size: 62.5%;
     box-sizing: border-box;
     font-family: "Roboto", sans-serif;
 }
 
-*, *::after, *::before {
-    box-sizing: inherit;
-}
-
-body {
+body{
     margin: 0;
     line-height: 1.6; /* Espaciado entre líneas */
     color: #333; /* Color de texto base */
@@ -30,21 +25,12 @@ body {
     flex-direction: column;
 }
 
-main {
+main{
     flex-grow: 1;
 }
 
-/* Estilos para las secciones principales */
-main section {
-    background-color: var(--color-dark);
-    padding: 40px;
-    flex-direction: column;
-    height: 100%;
-}
-
-
-main section:last-child {
-    border-bottom: none; /* Quitar el borde de la última sección */
+*, *::after, *::before{
+    box-sizing: inherit;
 }
 
 main h2 {
@@ -68,9 +54,4 @@ footer a {
 
 footer a:hover {
     text-decoration: underline;
-}
-
-.line-white {
-    padding: 40px 0;
-    border-bottom: 1px solid #ddd;
 }
