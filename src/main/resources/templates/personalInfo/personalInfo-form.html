@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/general.css">
+    <link rel="stylesheet" href="/css/style-list.css">
+    <link rel="stylesheet" href="/css/style-form-project.css">
+    <title>Formulario de información personal</title>
+</head>
+<body>
+<header>
+    <div class="container">
+        <div th:insert="~{fragments/nav-admin :: nav-admin}" ></div>
+    </div>
+</header>
+
+<main>
+    <div class="container">
+        <section class="admin-section" id="admin-section">
+
+            <div class="admin-actions">
+                <a th:href="@{/}">Ver Portfolio Público</a>
+                <a th:href="@{/logout}" class="logout-link">Cerrar sesión</a>
+            </div>
+
+            <h2 th:text="${personalInfoDto.id == null ? 'Crear información personal' : 'Editar información personal'}">
+                Formulario de información personal</h2>
+
+            <div th:if="${message}">
+                <p th:text="${message}"></p>
+            </div>
+            <div th:if="${error}">
+                <p th:text="${error}"></p>
+            </div>
+            <form class="contact-form" th:action="@{/personalInfo/save}" th:object="${personalInfoDto}" method="post"
+                  enctype="multipart/form-data">
+
+                <input type="hidden" th:field="*{id}">
+
+                <input type="text" name="firstName" id="firstName" th:field="*{firstName}" placeholder="Nombre"
+                       required>
+                <div th:if="${#fields.hasErrors('firstName')}" th:errors="*{firstName}" class="error-message"></div>
+
+                <input type="text" name="lastName" id="lastName" th:field="*{lastName}"
+                       placeholder="Apellidos" required>
+                <div th:if="${#fields.hasErrors('lastName')}" th:errors="*{lastName}" class="error-message"></div>
+
+                <input type="text" th:field="*{title}" placeholder="Título (ej. Full Stack Developer)" required>
+                <div th:if="${#fields.hasErrors('title')}" th:errors="*{title}" class="error-message"></div>
+
+                <div th:if="${#fields.hasErrors('title')}" th:errors="*{title}" class="error-message"></div>
+                <textarea th:field="*{profileDescription}" placeholder="Descripción de tu perfil (quién soy)" rows="8" required></textarea>
+                <div th:if="${#fields.hasErrors('profileDescription')}" th:errors="*{profileDescription}"
+                     class="error-message"></div>
+
+                <input type="text" name="profileImageUrl" id="profileImageUrl" th:field="*{profileImageUrl}"
+                       placeholder="URL de la imagen de perfil">
+                <div th:if="${#fields.hasErrors('profileImageUrl')}" th:errors="*{profileImageUrl}"
+                     class="error-message"></div>
+
+                <input type="number" name="yearsOfExperience" id="yearsOfExperience" th:field="*{yearsOfExperience}"
+                       placeholder="Años de experiencia" required>
+                <div th:if="${#fields.hasErrors('yearsOfExperience')}" th:errors="*{yearsOfExperience}"
+                     class="error-message"></div>
+
+                <input type="email" name="email" id="email" th:field="*{email}" placeholder="Email">
+                <div th:if="${#fields.hasErrors('email')}" th:errors="*{email}"
+                     class="error-message"></div>
+
+                <input type="tel" name="phone" id="phone" th:field="*{phone}" placeholder="Numero telefonico">
+                <div th:if="${#fields.hasErrors('phone')}" th:errors="*{phone}"
+                     class="error-message"></div>
+
+                <input type="text" name="linkedinUrl" id="linkedinUrl" th:field="*{linkedinUrl}"
+                       placeholder="URL de LinkedIn">
+                <div th:if="${#fields.hasErrors('linkedinUrl')}" th:errors="*{linkedinUrl}"
+                     class="error-message"></div>
+
+                <input type="text" name="githubUrl" id="githubUrl" th:field="*{githubUrl}"
+                       placeholder="GitHub">
+                <div th:if="${#fields.hasErrors('githubUrl')}" th:errors="*{githubUrl}"
+                     class="error-message"></div>
+
+                <button type="submit">Guardar</button>
+
+            </form>
+        </section>
+    </div>
+</main>
+
+<div th:insert="~{fragments/footer :: footer}"></div>
+</body>
+</html>

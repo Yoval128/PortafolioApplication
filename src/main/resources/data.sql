@@ -1,5 +1,5 @@
 INSERT INTO personal_info (first_name, last_name, title, profile_description, profile_image_url, years_of_experience, email, phone, linkedin_url, github_url) VALUES
-('Omar Yoval', 'Aviles', 'Full Stack Developer Jr.', 'Estudiante de Ingeniería en Tecnologías de la Información, enfocado en el desarrollo backend con Java, Spring Boot y C# .NET. Cuento con experiencia académica en desarrollo de aplicaciones web, APIs REST, bases de datos y tecnologías frontend como React. Me interesa construir soluciones de software funcionales, escalables y orientadas a resolver problemas reales.', 'img/PromeTech.png', 0, 'omar.yoval@example.com', '', '', 'https://github.com/Yoval128');
+('Omar Yoval', 'Aviles', 'Full Stack Developer Jr.', 'Estudiante de Ingeniería en Tecnologías de la Información, enfocado en el desarrollo backend con Java, Spring Boot y C# .NET. Cuento con experiencia académica en desarrollo de aplicaciones web, APIs REST, bases de datos y tecnologías frontend como React. Me interesa construir soluciones de software funcionales, escalables y orientadas a resolver problemas reales.', 'https://res.cloudinary.com/dkn2zr8gb/image/upload/v1798074023/PromeTech.png', 0, 'omar.yoval@example.com', '', '', 'https://github.com/Yoval128');
 
 INSERT INTO skills (name, level_percentage, icon_class, personal_info_id) VALUES
 ('Java', 75, 'img/logos/java.png', 1),

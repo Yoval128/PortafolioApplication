@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/general.css">
+    <link rel="stylesheet" href="/css/style-list.css">
+
+    <title>Lista de experiencias laborales</title>
+</head>
+<body>
+<header>
+    <div class="container">
+        <div th:insert="~{fragments/nav-admin :: nav-admin}" ></div>
+    </div>
+</header>
+<main>
+    <div class="container">
+        <section class="admin-section">
+
+            <h2>Experiencia laboral registrada</h2>
+            <div class="admin-actions">
+                <a th:href="@{/experience/new-experience}">Crear nueva experiencia</a>
+                <a th:href="@{/logout}">Cerrar sesión</a>
+            </div>
+            <table class="admin-table">
+                <thead>
+                <tr>
+                    <th>Id</th>
+                    <th>Puesto</th>
+                    <th>Empresa</th>
+                    <th>Fecha de inicio</th>
+                    <th>Fecha final</th>
+                    <th>Descripción</th>
+                    <th>Acciones</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="experience : ${experienceDto}">
+                    <td th:text="${experience.id}"></td>
+                    <td th:text="${experience.jobTitle}"></td>
+                    <td th:text="${experience.companyName}"></td>
+                    <td th:text="${#temporals.format(experience.startDate, 'dd-MM-yyyy')}"></td>
+                    <td th:text="${experience.endDate != null ? #temporals.format(experience.endDate, 'dd-MM-yyyy') : 'Actual'}"></td>
+                    <td th:text="${experience.description}"></td>
+                    <td>
+                        <a th:href="@{/experience/edit/{id}(id=${experience.id})}">Editar</a>
+                        <form
+                                th:action="@{/experience/delete/{id}(id=${experience.id})}"
+                                method="post"
+                                class="admin-table-action"
+                        >
+                            <button
+                                    type="submit"
+                                    class="btn-delete"
+                                    onclick="
+                        return confirm(
+                          '¿Seguro que deseas eliminar esta experiencia?',
+                        );
+                      "
+                            >
+                                Eliminar
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </section>
+    </div>
+</main>
+
+<div th:insert="~{fragments/footer :: footer}"></div>
+</body>
+</html>

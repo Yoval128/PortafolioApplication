@@ -10,7 +10,7 @@
     <h2>Mis proyectos</h2>
     <div class="projects-grid">
         <div class="project-card" th:each="project : ${projectsList}">
-            <img th:src="@{${project.imageUrl}}" th:alt="${project.title} + 'Project Image'" >
+            <img th:src="@{${project.imageUrl}}" th:alt="'Vista previa del proyecto ' + ${project.title}">
             <h3 th:text="${project.title}"></h3>
             <p th:text="${project.description}"></p>
             <a th:href="${project.projectUrl}">Ver proyecto</a>

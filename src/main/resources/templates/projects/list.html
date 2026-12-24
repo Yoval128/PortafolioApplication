@@ -1,50 +1,57 @@
 <!doctype html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="/css/style.css">
-    <link rel="stylesheet" href="/css/general.css">
-    <link rel="stylesheet" href="/css/style-list.css">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/general.css" />
+    <link rel="stylesheet" href="/css/style-list.css" />
 
-    <title>Lista de Proyectos</title>
-</head>
-<body>
-<header>
-    <div class="container">
-        <div th:insert="fragments/nav :: nav"></div>
-    </div>
-</header>
-<main>
-    <div class="container">
+    <title>Lista de proyectos</title>
+  </head>
+  <body>
+    <header>
+      <div class="container">
+        <div th:insert="~{fragments/nav-admin :: nav-admin}" ></div>
+      </div>
+    </header>
+    <main>
+      <div class="container">
         <section class="admin-section">
-
-            <h1>Projectos Guardados</h1>
-            <a th:href="@{projects/new-project}">Crear nuevo proyecto</a>
-            <table class="admin-table">
-                <thead>
-                <tr>
-                    <th>Titulo</th>
-                    <th>Descripccion</th>
-                    <th>Url del proyecto</th>
-                    <th>Imagen</th>
-                </tr>
-                </thead>
-                <tbody>
-                <tr th:each="project : ${projects}">
-                    <td th:text="${project.title}"></td>
-                    <td th:text="${project.description}"></td>
-                    <td th:text="${project.projectUrl}"></td>
-                    <td>
-                        <img th:src="@{${project.imageUrl}}" width="150" height="150" alt="Imagen del proyect">
-                    </td>
-                </tr>
-                </tbody>
-            </table>
+          <h2>Proyectos registrados</h2>
+          <div class="admin-actions">
+            <a th:href="@{/projects/new-project}">Crear nuevo proyecto</a>
+            <a th:href="@{/logout}">Cerrar sesión</a>
+          </div>
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Título</th>
+                <th>Descripción</th>
+                <th>URL del proyecto</th>
+                <th>Imagen</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr th:each="project : ${projects}">
+                <td th:text="${project.title}"></td>
+                <td th:text="${project.description}"></td>
+                <td th:text="${project.projectUrl}"></td>
+                <td>
+                  <img
+                    th:src="@{${project.imageUrl}}"
+                    width="150"
+                    height="150"
+                    alt="Vista previa del proyecto"
+                  />
+                </td>
+              </tr>
+            </tbody>
+          </table>
         </section>
-    </div>
-</main>
+      </div>
+    </main>
 
-<div th:insert="fragments/footer :: footer"></div>
-</body>
+    <div th:insert="~{fragments/footer :: footer}"></div>
+  </body>
 </html>

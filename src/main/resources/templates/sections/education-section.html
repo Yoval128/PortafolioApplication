@@ -3,16 +3,17 @@
 
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <title>Formación académica</title>
 </head>
 
 <body>
     <section id="education" th:fragment="education">
-        <h2>Mis Educación</h2>
+        <h2>Mi formación académica</h2>
         <div class="education-timeline">
             <div class="timeline-item" th:each="edu : ${educationList}">
-                <h3 th:text="${edu.degree} + '-'+${edu.institution}"></h3>
-                <p class="timeline-date" th:text="${edu.startDate} +' - ' + ${edu.endDate} "></p>
+                <h3 th:text="${edu.degree} + ' · ' + ${edu.institution}"></h3>
+                <p class="timeline-date"
+                   th:text="${#temporals.format(edu.startDate, 'dd-MM-yyyy')} + ' - ' + (${edu.endDate != null} ? ${#temporals.format(edu.endDate, 'dd-MM-yyyy')} : 'Actual')"></p>
                 <p th:text="${edu.description}"></p>
             </div>
         </div>

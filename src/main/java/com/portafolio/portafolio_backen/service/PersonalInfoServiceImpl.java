@@ -15,24 +15,14 @@ import java.util.Optional;
 public class PersonalInfoServiceImpl implements IPersonalInfoService {
 
     private final IPersonaInfoRepository personaInfoRepository;
-    private final Validator validator;
 
     public PersonalInfoServiceImpl(IPersonaInfoRepository personaInfoRepository, Validator validator) {
         this.personaInfoRepository = personaInfoRepository;
-        this.validator = validator;
     }
-
 
     @Override
     @Transactional
     public PersonalInfo save(PersonalInfo personalInfo) {
-        BindingResult result = new BeanPropertyBindingResult(personalInfo, "personalInfo");
-
-        validator.validate(personalInfo, result);
-
-        if (result.hasErrors()) {
-            throw new ValidationException(result);
-        }
         return personaInfoRepository.save(personalInfo);
     }
 

@@ -3,17 +3,17 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width-devie, initial-scale-1">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
 
 <body>
     <section id="contact" th:fragment="contact">
         <h2>Hablemos</h2>
         <form class="contact-form" >
-            <input type="text" name="mombre" id="" placeholder="Tu Nombre" required>
-            <input type="email" name="email" id="" placeholder="Tu Correo" required>
-            <textarea name="" id="" placeholder="Escribe tu mensaje" rows="6" required></textarea>
-            <button type="submit"> Enviar mensaje</button>
+            <input type="text" name="name" id="contact-name" placeholder="Tu nombre" required>
+            <input type="email" name="email" id="contact-email" placeholder="Tu correo electrónico" required>
+            <textarea name="message" id="contact-message" placeholder="Escribe tu mensaje" rows="6" required></textarea>
+            <button type="submit">Enviar mensaje</button>
         </form>
     </section>
 </body>
