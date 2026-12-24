@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+
+<body>
+    <nav th:fragment="nav-admin">
+       <ul>
+           <li><a href="/">Home</a></li>
+           <li><a th:href="@{/personalInfo}">Personal Info</a></li>
+           <li><a th:href="@{/experience}">Experience</a></li>
+           <li><a th:href="@{/education}">Educación</a></li>
+           <li><a th:href="@{/projects}">Proyectos</a></li>
+           <li><a th:href="@{/skills}">Skills</a></li>
+       </ul>
+    </nav>
+</body>
+
+</html>
