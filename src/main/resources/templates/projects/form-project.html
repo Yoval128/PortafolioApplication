@@ -20,8 +20,13 @@
       <div class="container">
         <section class="admin-section" id="project-admin">
           <div class="admin-actions">
-            <a th:href="@{/projects}">Volver a la lista de proyectos</a>
-            <a th:href="@{/logout}">Cerrar sesión</a>
+            <button class="btn-logout" type="button" th:onclick="|window.location.href='@{/projects}'|">
+              Volver a la lista de projectos
+            </button>
+            <form th:action="@{/logout}" method="POST">
+              <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+              <button type="submit" class="btn-logout">Cerrar Sesión</button>
+            </form>
           </div>
           <h2
             th:text="${projectDto.id == null ? 'Crear nuevo proyecto' : 'Editar proyecto'}"
