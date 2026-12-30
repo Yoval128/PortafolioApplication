@@ -13,6 +13,7 @@ public class LoginController {
 
     @GetMapping("/login")
     public String showLoginForm(@RequestParam(value = "error", required = false) String error,
+                                @RequestParam(value = "logout", required = false) String logout,
                                 Model model, Authentication authentication) {
 
         if(authentication != null && authentication.isAuthenticated()) {
@@ -21,6 +22,9 @@ public class LoginController {
 
         if (error != null) {
             model.addAttribute("error", "Usuario o contraseña incorrecto.");
+        }
+        if (logout != null) {
+            model.addAttribute("message", "/Has cerrado sesión correctamente");
         }
         return "auth/form-login";
     }
