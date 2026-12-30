@@ -20,3 +20,5 @@ INSERT INTO experiences (job_title, company_name, start_date, end_date, descript
 INSERT INTO projects (title, description, image_url, project_url, personal_info_id) VALUES
 ('Portfolio Personal', 'Portafolio web desarrollado con React, TypeScript y Tailwind CSS para presentar mi perfil profesional, habilidades, experiencia y proyectos de desarrollo de software.', 'img/projects/portafolio.jpg', 'https://github.com/Yoval128', 1),
 ('Protección Documental IoT', 'Sistema de gestión y protección documental que integra una aplicación móvil desarrollada con React Native, un backend con Node.js y dispositivos ESP32 con tecnología RFID para controlar el acceso a documentos mediante roles de usuario.', 'img/projects/proteccion-documental.jpg', 'https://github.com/Yoval128', 1);
+
+INSERT INTO users (username, password, enabled) VALUES ('admin', '$2a$10$GYlKpAMz0WsPP2QA8nrO3uJswWvfVdPLQvpzAvxeBXOlxOqz0FHd6',TRUE);
