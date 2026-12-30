@@ -7,6 +7,7 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.authentication.builders.AuthenticationManagerBuilder;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
 import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
@@ -24,7 +25,7 @@ public class WebSecurityConfig {
 
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
-        http.authorizeHttpRequests(
+        http                .authorizeHttpRequests(
                         auth -> auth
                                 .requestMatchers("/education", "/experience", "/skills",
                                         "/projects", "/personal-info").authenticated()
@@ -43,8 +44,16 @@ public class WebSecurityConfig {
                                 .requestMatchers("/projects/new-project", "/projects/save").authenticated()
                                 .anyRequest().permitAll())
                 .formLogin(
-                        form -> form.permitAll()
-                );
+                        form ->
+                                form.loginPage("/login").permitAll()
+                )
+                .logout(
+                        logout -> logout
+                                .logoutUrl("/logout")
+                                .logoutSuccessUrl("/login?logout")
+                                .invalidateHttpSession(true)
+                                .deleteCookies("JSESSIONID")
+                                .permitAll());
 
         return http.build();
     }
@@ -68,4 +77,6 @@ public class WebSecurityConfig {
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
     }
+
+
 }
