@@ -12,7 +12,7 @@
 <body>
 <header>
     <div class="container">
-        <div th:insert="~{fragments/nav-admin :: nav-admin}" ></div>
+        <div th:insert="~{fragments/nav-admin :: nav-admin}"></div>
     </div>
 </header>
 <main>
@@ -21,8 +21,13 @@
 
             <h2>Experiencia laboral registrada</h2>
             <div class="admin-actions">
-                <a th:href="@{/experience/new-experience}">Crear nueva experiencia</a>
-                <a th:href="@{/logout}">Cerrar sesión</a>
+                <button class="btn-logout" type="button" th:onclick="|window.location.href='@{/experience/new-experience}'|">
+                    Crear nueva experienia laboral
+                </button>
+                <form th:action="@{/logout}" method="POST">
+                    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                    <button type="submit" class="btn-logout">Cerrar Sesión</button>
+                </form>
             </div>
             <table class="admin-table">
                 <thead>
