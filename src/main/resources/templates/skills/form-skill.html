@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1"/>
     <link rel="stylesheet" href="/css/style.css"/>
     <link rel="stylesheet" href="/css/general.css"/>
-    <link rel="stylesheet" href="/css/style-list.css"/>
     <link rel="stylesheet" href="/css/list.css"/>
     <link rel="stylesheet" href="/css/form-style.css"/>
     <title>Formulario de habilidad</title>
@@ -22,7 +21,7 @@
         <section id="admin-section" class="admin-section">
             <div class="admin-actions">
                 <button class="btn-logout" type="button" th:onclick="|window.location.href='@{/skills}'|">
-                    Volver a la lista habilidades
+                    Volver a la lista de habilidades
                 </button>
                 <form th:action="@{/logout}" method="POST">
                     <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
@@ -44,7 +43,7 @@
                         name="name"
                         id="name"
                         th:field="*{name}"
-                        placeholder="Nombre de la habilidad"
+                        placeholder="Ejemplo: Desarrollo web"
                         required
                 />
                 <div
@@ -58,7 +57,7 @@
                         name="levelPercentage"
                         id="levelPercentage"
                         th:field="*{levelPercentage}"
-                        placeholder="Porcentaje (0-100)"
+                        placeholder="Nivel de dominio, de 0 a 100"
                         required
                 />
                 <div
@@ -72,7 +71,7 @@
                         name="iconClass"
                         id="iconClass"
                         th:field="*{iconClass}"
-                        placeholder="Clase de icono"
+                        placeholder="Clase CSS del icono, por ejemplo: fas fa-code"
                         required
                 />
                 <div
@@ -83,7 +82,7 @@
 
                 <input type="number" name="personalInfoId"
                        id="personalInfoId" th:field="*{personalInfoId}"
-                       placeholder="ID de información personal"
+                       placeholder="ID del perfil personal asociado"
                        required/>
                 <div
                         th:if="${#fields.hasErrors('personalInfoId')}"

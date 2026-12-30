@@ -5,7 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="stylesheet" href="/css/style.css" />
     <link rel="stylesheet" href="/css/general.css" />
-    <link rel="stylesheet" href="/css/style-list.css" />
+    <link rel="stylesheet" href="/css/list.css" />
+    <link rel="stylesheet" href="/css/form-style.css" />
     <link rel="stylesheet" href="/css/style-form-project.css" />
     <title>Formulario de proyecto</title>
   </head>
@@ -21,7 +22,7 @@
         <section class="admin-section" id="project-admin">
           <div class="admin-actions">
             <button class="btn-logout" type="button" th:onclick="|window.location.href='@{/projects}'|">
-              Volver a la lista de projectos
+              Volver a la lista de proyectos
             </button>
             <form th:action="@{/logout}" method="POST">
               <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
@@ -45,7 +46,7 @@
               name="title"
               id="title"
               th:field="*{title}"
-              placeholder="Título del proyecto"
+              placeholder="Ejemplo: Aplicación de portafolio"
               required
             />
             <div
@@ -56,7 +57,7 @@
 
             <textarea
               th:field="*{description}"
-              placeholder="Descripción"
+              placeholder="Describe el objetivo, las funciones y las tecnologías utilizadas"
               rows="6"
             ></textarea>
             <div
@@ -65,7 +66,8 @@
               class="error-message"
             ></div>
 
-            <input type="file" name="file" id="file" required />
+            <label for="file">Imagen del proyecto</label>
+            <input type="file" name="file" id="file" accept="image/*" required />
             <div
               th:if="${#fields.hasErrors('imageUrl')}"
               th:errors="*{imageUrl}"
@@ -77,6 +79,7 @@
               name="projectUrl"
               id="projectUrl"
               th:field="*{projectUrl}"
+              placeholder="https://ejemplo.com/proyecto"
             />
             <div
               th:if="${#fields.hasErrors('projectUrl')}"
@@ -88,7 +91,7 @@
               name="personalInfoId"
               id="personalInfoId"
               th:field="*{personalInfoId}"
-              placeholder="ID de información personal"
+              placeholder="ID del perfil personal asociado"
               required
             />
             <div

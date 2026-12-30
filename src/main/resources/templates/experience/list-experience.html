@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="/css/style.css">
     <link rel="stylesheet" href="/css/general.css">
-    <link rel="stylesheet" href="/css/style-list.css">
+    <link rel="stylesheet" href="/css/list.css">
 
     <title>Lista de experiencias laborales</title>
 </head>
@@ -22,7 +22,7 @@
             <h2>Experiencia laboral registrada</h2>
             <div class="admin-actions">
                 <button class="btn-logout" type="button" th:onclick="|window.location.href='@{/experience/new-experience}'|">
-                    Crear nueva experienia laboral
+                    Crear nueva experiencia laboral
                 </button>
                 <form th:action="@{/logout}" method="POST">
                     <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">

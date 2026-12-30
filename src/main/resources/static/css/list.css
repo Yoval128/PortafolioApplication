@@ -5,22 +5,23 @@ main .container {
 .admin-section {
     padding: 40px 20px;
     color: var(--color-white);
+    font-size: 1.6rem;
 }
 .admin-section h2 {
     color: var(--color-primary-gold);
-    margin-bottom: 2.5rem;
-    font-size: 2.5rem;
+    margin-bottom: 2rem;
+    font-size: 2.6rem;
     text-align: center;
 }
 .admin-section a { /* Estilo para el botón "Crear nuevo proyecto" */
     display: inline-block;
     background-color: var(--color-blue);
     color: var(--color-white);
-    padding: 1rem 2rem;
+    padding: 1rem 1.8rem;
     border-radius: 0.5rem;
     text-decoration: none;
     font-weight: bold;
-    margin-bottom: 2rem;
+    margin-bottom: 0;
     transition: background-color 0.3s ease;
 }
 .admin-section a:hover {
@@ -30,6 +31,8 @@ main .container {
 /* Estilos para la tabla de administración */
 .admin-table {
     width: 100%;
+    display: block;
+    overflow-x: auto;
     border-collapse: collapse; /* Elimina los espacios entre bordes de celdas */
     margin-top: 2rem;
     background-color: var(--color-blue); /* Fondo de tabla */
@@ -39,20 +42,22 @@ main .container {
 }
 .admin-table th,
 .admin-table td {
-    padding: 1.5rem;
+    padding: 1.2rem 1.4rem;
     text-align: left;
     border-bottom: 1px solid var(--color-primary-sky); /* Separador de filas */
+    vertical-align: middle;
 }
 .admin-table th {
     background-color: var(--color-secondary-green); /* Fondo para encabezados */
     color: var(--color-dark); /* Texto oscuro en encabezados */
     font-weight: bold;
     text-transform: uppercase;
-    font-size: 1rem;
+    font-size: 1.3rem;
+    white-space: nowrap;
 }
 .admin-table td {
     color: var(--color-white);
-    font-size: 0.95rem;
+    font-size: 1.4rem;
 }
 .admin-table tbody tr:last-child td {
     border-bottom: none; /* No hay borde en la última fila */
@@ -65,4 +70,45 @@ main .container {
 /* Estilo para las acciones (si las agregas más adelante) */
 .admin-table td:last-child {
     text-align: center;
+}
+
+.admin-table a {
+    display: inline-block;
+    margin: 0.3rem;
+    padding: 0.7rem 1rem;
+    border-radius: 0.4rem;
+    background-color: var(--color-primary-gold);
+    color: var(--color-dark);
+    font-size: 1.4rem;
+    text-decoration: none;
+}
+
+.admin-table .admin-table-action {
+    display: inline-block;
+    margin: 0.3rem;
+}
+
+.admin-table .btn-delete {
+    padding: 0.7rem 1rem;
+    font: inherit;
+    font-size: 1.4rem;
+}
+
+.admin-section > p {
+    font-size: 1.5rem;
+}
+
+@media (max-width: 700px) {
+    .admin-section {
+        padding: 2.4rem 1.2rem;
+    }
+
+    .admin-section h2 {
+        font-size: 2.2rem;
+    }
+
+    .admin-table th,
+    .admin-table td {
+        padding: 1rem;
+    }
 }

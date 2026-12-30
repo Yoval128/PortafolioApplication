@@ -5,7 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="/css/style.css">
     <link rel="stylesheet" href="/css/general.css">
-    <link rel="stylesheet" href="/css/style-list.css">
+    <link rel="stylesheet" href="/css/list.css">
+    <link rel="stylesheet" href="/css/form-style.css">
     <link rel="stylesheet" href="/css/style-form-project.css">
     <title>Formulario de educación</title>
 </head>
@@ -22,7 +23,7 @@
 
             <div class="admin-actions">
                 <button class="btn-logout" type="button" th:onclick="|window.location.href='@{/education}'|">
-                    Volver a la lista Educación
+                    Volver a la lista de educación
                 </button>
                 <form th:action="@{/logout}" method="POST">
                     <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
@@ -36,23 +37,23 @@
 
                 <input type="hidden" th:field="*{id}">
 
-                <input type="text" name="degree" id="degree" th:field="*{degree}" placeholder="Título obtenido" required>
+                <input type="text" name="degree" id="degree" th:field="*{degree}" placeholder="Ejemplo: Ingeniería en Sistemas" required>
                 <div th:if="${#fields.hasErrors('degree')}" th:errors="*{degree}" class="error-message"></div>
 
-                <input type="text" name="institution" id="institution" th:field="*{institution}" placeholder="Institución educativa" required>
+                <input type="text" name="institution" id="institution" th:field="*{institution}" placeholder="Nombre de la universidad o institución" required>
                 <div th:if="${#fields.hasErrors('institution')}" th:errors="*{institution}" class="error-message"></div>
 
-                <label for="startDate">Fecha de Inicio:</label>
+                <label for="startDate">Fecha de inicio</label>
                 <input type="date" id="startDate" th:field="*{startDate}" required>
                 <div th:if="${#fields.hasErrors('startDate')}" th:errors="*{startDate}" class="error-message"></div>
 
-                <label for="endDate">Fecha de Fin (opcional):</label>
+                <label for="endDate">Fecha de fin (opcional)</label>
                 <input type="date" id="endDate" th:field="*{endDate}">
                 <div th:if="${#fields.hasErrors('endDate')}" th:errors="*{endDate}" class="error-message"></div>
 
-                <input type="text" name="description" id="description" th:field="*{description}" placeholder="Descripción">
+                <textarea name="description" id="description" th:field="*{description}" placeholder="Describe brevemente los estudios o logros relevantes" rows="4"></textarea>
                 <div th:if="${#fields.hasErrors('description')}" th:errors="*{description}" class="error-message"></div>
-                <input type="number" name="personalInfoId" id="personalInfoId" th:field="*{personalInfoId}" placeholder="ID de información personal" required>
+                <input type="number" name="personalInfoId" id="personalInfoId" th:field="*{personalInfoId}" placeholder="ID del perfil personal asociado" required>
                 <div th:if="${#fields.hasErrors('personalInfoId')}" th:errors="*{personalInfoId}"
                      class="error-message"></div>
 

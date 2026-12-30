@@ -5,7 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="/css/style.css">
     <link rel="stylesheet" href="/css/general.css">
-    <link rel="stylesheet" href="/css/style-list.css">
+    <link rel="stylesheet" href="/css/list.css">
+    <link rel="stylesheet" href="/css/form-style.css">
     <link rel="stylesheet" href="/css/style-form-project.css">
     <title>Formulario de información personal</title>
 </head>
@@ -52,39 +53,38 @@
                        placeholder="Apellidos" required>
                 <div th:if="${#fields.hasErrors('lastName')}" th:errors="*{lastName}" class="error-message"></div>
 
-                <input type="text" th:field="*{title}" placeholder="Título (ej. Full Stack Developer)" required>
-                <div th:if="${#fields.hasErrors('title')}" th:errors="*{title}" class="error-message"></div>
+                <input type="text" th:field="*{title}" placeholder="Ejemplo: Desarrollador web full stack" required>
 
                 <div th:if="${#fields.hasErrors('title')}" th:errors="*{title}" class="error-message"></div>
-                <textarea th:field="*{profileDescription}" placeholder="Descripción de tu perfil (quién soy)" rows="8" required></textarea>
+                <textarea th:field="*{profileDescription}" placeholder="Cuéntanos sobre tu experiencia, especialidades y objetivos profesionales" rows="6" required></textarea>
                 <div th:if="${#fields.hasErrors('profileDescription')}" th:errors="*{profileDescription}"
                      class="error-message"></div>
 
                 <input type="text" name="profileImageUrl" id="profileImageUrl" th:field="*{profileImageUrl}"
-                       placeholder="URL de la imagen de perfil">
+                       placeholder="https://ejemplo.com/mi-foto.jpg">
                 <div th:if="${#fields.hasErrors('profileImageUrl')}" th:errors="*{profileImageUrl}"
                      class="error-message"></div>
 
                 <input type="number" name="yearsOfExperience" id="yearsOfExperience" th:field="*{yearsOfExperience}"
-                       placeholder="Años de experiencia" required>
+                       placeholder="Años de experiencia (por ejemplo, 3)" required>
                 <div th:if="${#fields.hasErrors('yearsOfExperience')}" th:errors="*{yearsOfExperience}"
                      class="error-message"></div>
 
-                <input type="email" name="email" id="email" th:field="*{email}" placeholder="Email">
+                <input type="email" name="email" id="email" th:field="*{email}" placeholder="nombre@ejemplo.com">
                 <div th:if="${#fields.hasErrors('email')}" th:errors="*{email}"
                      class="error-message"></div>
 
-                <input type="tel" name="phone" id="phone" th:field="*{phone}" placeholder="Numero telefonico">
+                <input type="tel" name="phone" id="phone" th:field="*{phone}" placeholder="Número telefónico">
                 <div th:if="${#fields.hasErrors('phone')}" th:errors="*{phone}"
                      class="error-message"></div>
 
                 <input type="text" name="linkedinUrl" id="linkedinUrl" th:field="*{linkedinUrl}"
-                       placeholder="URL de LinkedIn">
+                       placeholder="https://www.linkedin.com/in/tu-perfil">
                 <div th:if="${#fields.hasErrors('linkedinUrl')}" th:errors="*{linkedinUrl}"
                      class="error-message"></div>
 
                 <input type="text" name="githubUrl" id="githubUrl" th:field="*{githubUrl}"
-                       placeholder="GitHub">
+                       placeholder="https://github.com/tu-usuario">
                 <div th:if="${#fields.hasErrors('githubUrl')}" th:errors="*{githubUrl}"
                      class="error-message"></div>
 
