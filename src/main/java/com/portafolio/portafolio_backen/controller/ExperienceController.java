@@ -1,7 +1,7 @@
 package com.portafolio.portafolio_backen.controller;
 
 import com.portafolio.portafolio_backen.dto.ExperienceDto;
-import com.portafolio.portafolio_backen.dto.ExperienceMapper;
+import com.portafolio.portafolio_backen.mapper.ExperienceMapper;
 import com.portafolio.portafolio_backen.model.Experience;
 import com.portafolio.portafolio_backen.service.ExperienceServiceImpl;
 import jakarta.validation.Valid;
@@ -12,7 +12,6 @@ import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 

@@ -1,5 +1,6 @@
-package com.portafolio.portafolio_backen.dto;
+package com.portafolio.portafolio_backen.mapper;
 
+import com.portafolio.portafolio_backen.dto.ProjectDto;
 import com.portafolio.portafolio_backen.model.Project;
 
 public class ProjectMapper {

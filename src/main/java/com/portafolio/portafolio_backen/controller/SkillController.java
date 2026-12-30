@@ -1,7 +1,7 @@
 package com.portafolio.portafolio_backen.controller;
 
 import com.portafolio.portafolio_backen.dto.SkillDto;
-import com.portafolio.portafolio_backen.dto.SkillMapper;
+import com.portafolio.portafolio_backen.mapper.SkillMapper;
 import com.portafolio.portafolio_backen.model.Skill;
 import com.portafolio.portafolio_backen.service.ISkillService;
 import jakarta.validation.Valid;

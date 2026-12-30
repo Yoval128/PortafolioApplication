@@ -1,5 +1,6 @@
-package com.portafolio.portafolio_backen.dto;
+package com.portafolio.portafolio_backen.mapper;
 
+import com.portafolio.portafolio_backen.dto.EducationDto;
 import com.portafolio.portafolio_backen.model.Education;
 
 public class EducationMapper {

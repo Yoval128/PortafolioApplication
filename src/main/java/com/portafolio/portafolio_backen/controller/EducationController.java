@@ -1,7 +1,7 @@
 package com.portafolio.portafolio_backen.controller;
 
 import com.portafolio.portafolio_backen.dto.EducationDto;
-import com.portafolio.portafolio_backen.dto.EducationMapper;
+import com.portafolio.portafolio_backen.mapper.EducationMapper;
 import com.portafolio.portafolio_backen.model.Education;
 import com.portafolio.portafolio_backen.service.EducationServiceImpl;
 import jakarta.validation.Valid;

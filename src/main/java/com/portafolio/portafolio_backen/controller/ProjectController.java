@@ -1,7 +1,7 @@
 package com.portafolio.portafolio_backen.controller;
 
 import com.portafolio.portafolio_backen.dto.ProjectDto;
-import com.portafolio.portafolio_backen.dto.ProjectMapper;
+import com.portafolio.portafolio_backen.mapper.ProjectMapper;
 import com.portafolio.portafolio_backen.model.Project;
 import com.portafolio.portafolio_backen.service.FileStorageService;
 import com.portafolio.portafolio_backen.service.IProjectServices;
